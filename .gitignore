@@ -45,3 +45,7 @@ next-env.d.ts
 *.log
 .DS_Store
 tsconfig.tsbuildinfo
+
+# Next.js writes these for AI tooling; not part of the project.
+AGENTS.md
+CLAUDE.md
