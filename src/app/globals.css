@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens.
+
+   One palette, defined once as CSS custom properties so the dark variant is a
+   single media-query override rather than a parallel set of utility classes.
+   There is no theme toggle on purpose: honouring the reader's OS setting is
+   the behaviour people actually want, and it costs no JavaScript and cannot
+   flash the wrong colours on first paint.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --paper: #fbfaf7;
+  --surface: #f3f0e9;
+  --ink: #1a1917;
+  --ink-2: #56524b;
+  --ink-3: #6b655b;
+  --rule: #e3dfd6;
+  --rule-strong: #948c79;
+  --accent: #a6421d;
+  --accent-hover: #8a3517;
+  --accent-wash: #f4e9e2;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131211;
+    --surface: #1c1a18;
+    --ink: #f4f1eb;
+    --ink-2: #aba49a;
+    --ink-3: #8b847a;
+    --rule: #2c2926;
+    --rule-strong: #6b6459;
+    --accent: #e4855c;
+    --accent-hover: #f09b76;
+    --accent-wash: #241a15;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-wash: var(--accent-wash);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+
+* {
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* A single visible focus treatment everywhere, so keyboard users are never
+   guessing where they are. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Anchors land below the sticky header rather than under it. */
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Type helpers
+   --------------------------------------------------------------------------- */
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: -0.01em;
+}
+
+/* Body copy inside case studies. Measure is capped in ch so the line length
+   stays readable regardless of viewport. */
+.prose {
+  max-width: 68ch;
+}
+
+.prose p + p {
+  margin-top: 1.1em;
+}
+
+/* Underline that grows from the text baseline rather than a colour swap, so
+   the hover state reads as emphasis instead of a state change. */
+.link {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition:
+    text-decoration-color 160ms ease,
+    color 160ms ease;
+}
+
+.link:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal
+
+   Deliberately conservative: 8px and 400ms, once, never repeated. The hidden
+   state is scoped to `.js`, which is set by an inline script in the document
+   head — so with JavaScript unavailable or broken, everything renders visible
+   instead of blank. Reduced-motion users get the content with no transition.
+   --------------------------------------------------------------------------- */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 400ms ease-out,
+    transform 400ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Print — a case study printed from the browser should still be readable.
+   --------------------------------------------------------------------------- */
+
+@media print {
+  :root {
+    --paper: #fff;
+    --ink: #000;
+    --ink-2: #333;
+    --ink-3: #555;
+    --rule: #ccc;
+  }
+
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+    color: #555;
+  }
+}

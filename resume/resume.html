@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Boornima S P — Front-End Developer / Full-Stack Developer</title>
+    <style>
+      /* ----------------------------------------------------------------------
+         ATS-safe by construction:
+           - one column, no tables, no floats, no multi-column layout
+           - no images, no icons, no logos, no skill bars
+           - real selectable text throughout
+           - web-safe fonts only (Georgia for the name, Arial for the rest) so
+             nothing is substituted or scrambled
+           - standard section headings a parser recognises
+           - one page
+
+         Colour and font choice do not affect parsing — an ATS reads the text
+         layer. What breaks parsers is columns, tables and text inside images,
+         none of which appear here.
+
+         Edit the markup below, then run `npm run resume` (or File > Print >
+         Save as PDF, headers and footers off) to regenerate the PDF.
+         ---------------------------------------------------------------------- */
+
+      @page {
+        size: A4;
+        margin: 10mm 12mm;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --ink: #111;
+        --muted: #454545;
+        --faint: #6a6a6a;
+        --accent: #8a3517;
+        --rule: #bdbdbd;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9pt;
+        line-height: 1.25;
+        color: var(--ink);
+        background: #fff;
+      }
+
+      /* On screen only: centre the sheet and show its edges, so what you edit
+         looks like the page you will send. Print ignores all of this. */
+      @media screen {
+        body {
+          width: 210mm;
+          margin: 16px auto;
+          padding: 10mm 12mm;
+          box-shadow: 0 1px 14px rgba(0, 0, 0, 0.18);
+        }
+      }
+
+      /* --------------------------------------------------------- Masthead -- */
+      header {
+        border-bottom: 1.6pt solid var(--ink);
+        padding-bottom: 5pt;
+      }
+
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 21pt;
+        font-weight: bold;
+        letter-spacing: 0.3pt;
+        line-height: 1.1;
+      }
+
+      .role-line {
+        font-size: 8.8pt;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1.5pt;
+        color: var(--accent);
+        margin-top: 2.5pt;
+      }
+
+      .contact {
+        font-size: 8.9pt;
+        color: var(--muted);
+        margin-top: 4.5pt;
+      }
+
+      .contact-2 {
+        margin-top: 1pt;
+      }
+
+      .contact a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .sep {
+        color: var(--rule);
+        padding: 0 3.5pt;
+      }
+
+      /* --------------------------------------------------------- Sections -- */
+      h2 {
+        font-size: 8.5pt;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1.6pt;
+        border-bottom: 0.7pt solid var(--rule);
+        padding-bottom: 1.5pt;
+        margin-top: 6.5pt;
+        margin-bottom: 3.5pt;
+      }
+
+      /* Entries -------------------------------------------------------------
+         The heading row is flex only so dates can sit flush right. It is two
+         spans of text in reading order, not a table, so a parser still reads
+         "Company — Title  Dates" as a single line. */
+      .entry {
+        margin-bottom: 4pt;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12pt;
+      }
+
+      .org {
+        font-size: 10.2pt;
+        font-weight: bold;
+      }
+
+      /* The role sits inside the same line as the organisation, unbolded, so
+         the eye lands on the company first and the title reads as apposition. */
+      .org .title {
+        font-weight: normal;
+      }
+
+      .dates {
+        font-size: 8.8pt;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .place {
+        font-size: 8.7pt;
+        font-style: italic;
+        color: var(--faint);
+        margin-top: 0.5pt;
+        margin-bottom: 2pt;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      /* Text bullets with a hanging indent, so wrapped lines align under the
+         first word instead of under the marker. */
+      li {
+        position: relative;
+        padding-left: 10pt;
+        margin-bottom: 1pt;
+        color: var(--muted);
+      }
+
+      li::before {
+        content: "\2022";
+        position: absolute;
+        left: 1pt;
+        color: var(--accent);
+      }
+
+      /* Skills --------------------------------------------------------------
+         A fixed-width bold label gives every value list the same left edge
+         without a table. DOM order stays label-then-values. */
+      .skill-row {
+        margin-bottom: 1.6pt;
+      }
+
+      .skill-label {
+        display: inline-block;
+        width: 72pt;
+        font-weight: bold;
+        color: var(--ink);
+      }
+
+      .skill-values {
+        color: var(--muted);
+      }
+
+      /* Projects ------------------------------------------------------------ */
+      .stack {
+        font-size: 8.7pt;
+        color: var(--faint);
+        margin-top: 0.5pt;
+        margin-bottom: 2pt;
+      }
+
+      .dates a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .edu-line {
+        font-size: 8.8pt;
+        color: var(--muted);
+        margin-top: 0.5pt;
+      }
+
+      /* Keeps a short value like "CGPA 7.8/10" from splitting across lines. */
+      .nowrap {
+        white-space: nowrap;
+      }
+
+      .body-text {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- TODO before sending: replace boornima.dev with the URL this portfolio
+         is actually deployed to. -->
+    <header>
+      <h1>Boornima S P</h1>
+      <p class="role-line">
+        Front-End Developer &nbsp;·&nbsp; Full-Stack Developer
+      </p>
+      <p class="contact">
+        Tamil Nadu, India<span class="sep">|</span>+91 93450 36648<span
+          class="sep"
+          >|</span
+        ><a href="mailto:boornimavarna@gmail.com">boornimavarna@gmail.com</a>
+      </p>
+      <p class="contact contact-2">
+        <a href="https://boornima.dev">boornima.dev</a><span class="sep">|</span
+        ><a href="https://www.linkedin.com/in/boornimasp/"
+          >linkedin.com/in/boornimasp</a
+        ><span class="sep">|</span
+        ><a href="https://github.com/boornimavar">github.com/boornimavar</a>
+      </p>
+    </header>
+
+    <h2>Summary</h2>
+    <p class="body-text">
+      Computer Science graduate (2025) and front-end focused developer with three
+      software development internships across React and JavaScript, Python and
+      Flask, and Ruby on Rails. Have built and deployed three full-stack
+      applications, including a React and Express directory that resolves search
+      and pagination server-side rather than in the browser. Seeking a junior
+      Front-End or Full-Stack Developer role.
+    </p>
+
+    <h2>Technical Skills</h2>
+    <div>
+      <p class="skill-row">
+        <span class="skill-label">Languages</span
+        ><span class="skill-values"
+          >JavaScript, Python, HTML5, CSS3, SQL, Ruby, Java</span
+        >
+      </p>
+      <p class="skill-row">
+        <span class="skill-label">Front End</span
+        ><span class="skill-values"
+          >React, React Hooks, Vite, Tailwind CSS, Bootstrap, Responsive Design,
+          Figma to code</span
+        >
+      </p>
+      <p class="skill-row">
+        <span class="skill-label">Back End</span
+        ><span class="skill-values"
+          >Node.js, Express, Flask, Ruby on Rails, REST APIs, SQLAlchemy,
+          Mongoose, ActiveRecord</span
+        >
+      </p>
+      <p class="skill-row">
+        <span class="skill-label">Databases</span
+        ><span class="skill-values">MongoDB, PostgreSQL, MySQL, SQLite</span>
+      </p>
+      <p class="skill-row">
+        <span class="skill-label">Tools</span
+        ><span class="skill-values"
+          >Git, GitHub, Vercel, Render, Netlify, VS Code</span
+        >
+      </p>
+      <p class="skill-row">
+        <span class="skill-label">Learning</span
+        ><span class="skill-values">TypeScript, Next.js, web accessibility</span>
+      </p>
+      <p class="skill-row">
+        <span class="skill-label">Certifications</span
+        ><span class="skill-values"
+          >100 Days of Code: Python Pro Bootcamp, The Complete JavaScript Course,
+          Hugging Face LLM Course</span
+        >
+      </p>
+    </div>
+
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org"
+          >DaySpring Technologies
+          <span class="title">— Software Developer Intern</span></span
+        >
+        <span class="dates">Jan 2026 – Apr 2026</span>
+      </div>
+      <p class="place">Bengaluru, India</p>
+      <ul>
+        <li>
+          Built features across the Rails MVC stack — ActiveRecord models,
+          migrations, controllers and views — for internal web application
+          modules.
+        </li>
+        <li>
+          Implemented CRUD functionality against PostgreSQL and MySQL, including
+          migrations that changed schemas without discarding existing data.
+        </li>
+        <li>
+          Reproduced and debugged development issues, verifying each fix before
+          submitting it for code review in a Git and GitHub branch-and-review
+          flow, and supported deployment of project updates.
+        </li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org"
+          >Matt Engineering Solutions
+          <span class="title">— Python Developer Intern</span></span
+        >
+        <span class="dates">Mar 2025 – May 2025</span>
+      </div>
+      <p class="place">Vadasery, India</p>
+      <ul>
+        <li>
+          Automated repetitive data-processing tasks with Python scripts
+          consuming REST APIs and local files.
+        </li>
+        <li>
+          Developed Flask applications with multiple routes and server-rendered
+          dynamic content.
+        </li>
+        <li>
+          Refactored procedural scripts into reusable object-oriented modules,
+          replacing per-task duplication.
+        </li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org"
+          >Feathers Softwares
+          <span class="title">— Front-End Developer Intern</span></span
+        >
+        <span class="dates">May 2024 – Jun 2024</span>
+      </div>
+      <p class="place">Nagercoil, India</p>
+      <ul>
+        <li>
+          Built responsive pages from Figma designs using HTML5, CSS3, Bootstrap
+          and JavaScript, matching the spacing and type scale in the handoff.
+        </li>
+        <li>
+          Resolved cross-browser layout inconsistencies and improved behaviour
+          on small screens.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Education</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org"
+          >University College of Engineering, Nagercoil
+          <span class="title"
+            >— B.E. Computer Science &amp; Engineering</span
+          ></span
+        >
+        <span class="dates"
+          >CGPA 7.8/10<span class="sep">|</span>2021 – 2025</span
+        >
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org"
+          >Sri Ramji Matriculation School
+          <span class="title">— Higher Secondary Certificate</span></span
+        >
+        <span class="dates">93.6%<span class="sep">|</span>2020 – 2021</span>
+      </div>
+    </div>
+
+    <h2>Projects</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org">Searchable User Directory</span>
+        <span class="dates"
+          ><a href="https://searchable-user-directory.vercel.app">Live demo</a
+          ><span class="sep">|</span
+          ><a href="https://github.com/boornimavar/searchable-user-directory"
+            >Source</a
+          ></span
+        >
+      </div>
+      <p class="stack">React, Vite, Node.js, Express, MongoDB, Mongoose</p>
+      <ul>
+        <li>
+          Resolved search and pagination in MongoDB so the client receives one
+          page of ten records rather than the whole collection.
+        </li>
+        <li>
+          Cut requests per search by debouncing input with a custom React hook,
+          collapsing keystroke bursts into one call.
+        </li>
+        <li>
+          Split the Express API into routes, controllers and models; validated
+          object IDs so malformed input returns 400, not a server error.
+        </li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org">Wishlist Santa</span>
+        <span class="dates"
+          ><a href="https://wishlist-santa-frontend.onrender.com">Live demo</a
+          ><span class="sep">|</span
+          ><a href="https://github.com/boornimavar/wishlist-santa">Source</a></span
+        >
+      </div>
+      <p class="stack">React, Python, Flask, SQLAlchemy, SQLite</p>
+      <ul>
+        <li>
+          Built an event wishlist app with anonymous gift reservation, enforcing
+          anonymity in the API serialiser so the reserver is never sent to the
+          client.
+        </li>
+        <li>
+          Made "one reserver per gift" a database invariant via a unique
+          constraint rather than an application-level check.
+        </li>
+        <li>
+          Added session authentication with hashed passwords and ownership
+          checks returning 403 on every mutating endpoint.
+        </li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org">Workout Tracker</span>
+        <span class="dates"
+          ><a href="https://workout-tracker-frontend.netlify.app/">Live demo</a
+          ><span class="sep">|</span
+          ><a href="https://github.com/boornimavar/workout-tracker">Source</a></span
+        >
+      </div>
+      <p class="stack">Python, Flask, Google Sheets API, JavaScript</p>
+      <ul>
+        <li>
+          Built a Flask REST API using a Google Sheet as its datastore via a
+          service account, keeping credentials server-side.
+        </li>
+        <li>
+          Auto-created the worksheet and header row when missing, so a new
+          spreadsheet works on first run.
+        </li>
+      </ul>
+    </div>
+
+  </body>
+</html>
