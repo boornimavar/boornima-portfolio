@@ -159,33 +159,40 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   Scroll reveal
+   Scroll reveal — a scroll-driven CSS animation, no JavaScript involved.
 
-   Deliberately conservative: 8px and 400ms, once, never repeated. The hidden
-   state is scoped to `.js`, which is set by an inline script in the document
-   head — so with JavaScript unavailable or broken, everything renders visible
-   instead of blank. Reduced-motion users get the content with no transition.
+   This started as an IntersectionObserver that toggled a class. It worked, but
+   the failure mode was unacceptable: the hidden state was applied up front, so
+   if the bundle ever failed to load, every section below the fold stayed at
+   opacity 0 permanently. A decorative effect should not be able to blank the
+   page.
+
+   `animation-timeline: view()` drives the same animation from scroll position
+   instead. Both guards fail safe — where the property is unsupported, or the
+   reader prefers reduced motion, no animation is declared at all and the
+   content is simply visible.
    --------------------------------------------------------------------------- */
 
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(8px);
-}
-
-.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 400ms ease-out,
-    transform 400ms ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal],
-  .js [data-reveal].is-visible {
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
     opacity: 1;
     transform: none;
-    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      /* Plays as the element enters, and is finished well before it is
+         centred — anything already on screen at load starts complete. */
+      animation-range: entry 0% entry 45%;
+    }
   }
 }
 

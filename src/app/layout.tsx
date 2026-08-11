@@ -3,7 +3,6 @@ import { Inter, Instrument_Serif } from "next/font/google";
 import { site } from "@/content/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Reveal } from "@/components/Reveal";
 import "./globals.css";
 
 /* Two families, each with a job: Inter carries every word you actually read,
@@ -115,22 +114,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${instrument.variable}`}
-      /* The inline script below adds a `js` class to this element before React
-         hydrates, so the server and client markup differ here by design. */
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${inter.variable} ${instrument.variable}`}>
       <head>
-        {/* Marks the document as script-capable before first paint. The CSS
-            reveal states are scoped to `.js`, so if this never runs the page
-            renders fully visible rather than blank. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.add('js')`,
-          }}
-        />
         <PersonSchema />
       </head>
       <body className="flex min-h-screen flex-col">
@@ -145,7 +130,6 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
-        <Reveal />
       </body>
     </html>
   );

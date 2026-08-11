@@ -70,7 +70,7 @@ export const projects: Project[] = [
       "The Express side is split into routes, controllers and models, with an ObjectId guard that turns a would-be 500 into an honest 400.",
     ],
     problem: [
-      "A directory is one of those features that looks finished long before it is correct. The straightforward version fetches every person once, keeps them in React state, and filters the array on each keystroke. With the 120 records I seeded, that version is indistinguishable from the right one — it is fast, the search feels instant, and nothing appears broken.",
+      "A directory looks finished long before it is correct. The straightforward version fetches every person once, keeps them in React state, and filters the array on each keystroke. With the 120 records I seeded, that version is indistinguishable from the right one — it is fast, the search feels instant, and nothing appears broken.",
       "It breaks in two directions at once. The payload grows with the collection, so the page that loads instantly at 120 people takes seconds at 120,000 and eventually fails on a phone. And filtering in the client means every keystroke does work — which, if you move that filtering to the server without thinking, becomes one HTTP request per character. I wanted the version that stays correct as the data grows, and to understand what it costs.",
     ],
     built: [
@@ -102,11 +102,11 @@ export const projects: Project[] = [
       },
       {
         title: "Validate the id before asking the database about it",
-        body: "Passing a malformed string to findById makes Mongoose throw a CastError, which surfaces as a 500 — the API blaming itself for a bad request. Checking mongoose.Types.ObjectId.isValid first returns a 400 with a clear message, and reserves 500 for cases where the server really is at fault.",
+        body: "Passing a malformed string to findById makes Mongoose throw a CastError, which surfaces as a 500 — so the API reports a server error for what was actually a bad request. Checking mongoose.Types.ObjectId.isValid first returns a 400 with a clear message, and leaves 500 for cases where the server really is at fault.",
       },
       {
         title: "Seed realistically before trusting the UI",
-        body: "I generated 120 users with Faker rather than typing in three. Pagination with three records is theatre: every page is page one, and off-by-one errors in skip arithmetic have nowhere to show themselves. Twelve real pages made the boundaries visible.",
+        body: "I generated 120 users with Faker rather than typing in three. With three records there is only ever one page, so an off-by-one error in the skip arithmetic has nowhere to show up. Twelve real pages made the boundaries visible.",
       },
     ],
     challenge: {
@@ -128,7 +128,7 @@ export const projects: Project[] = [
       },
     ],
     learned:
-      "Deciding where a feature executes is a design decision, not an implementation detail. Client-side and server-side search are the same feature to the person using it and completely different systems underneath, and the version that looks identical on a small dataset is the one that fails later.",
+      "Where a feature runs is a design decision, not an implementation detail. Client-side and server-side search look the same to the person using them and are completely different underneath — and on a small dataset the wrong one looks fine.",
   },
 
   {
@@ -170,7 +170,7 @@ export const projects: Project[] = [
     problem: [
       "Group gift-giving has a coordination problem that a group chat solves badly. Two people buy the same present because nobody knew it was taken. The obvious fix — a shared list where people mark what they are buying — breaks the surprise, because the person receiving the gifts can see who claimed what.",
       "So the requirement is genuinely two-sided and slightly awkward: the list owner must be able to see that an item is spoken for, so they do not receive three of the same thing, and must not be able to find out who spoke for it. Everyone else needs the opposite — they need to know what is already claimed so they do not duplicate it.",
-      "That is a privacy requirement, and privacy requirements have a way of being implemented in the wrong layer.",
+      "That makes it a privacy requirement, and the easy mistake is to solve it in the wrong place.",
     ],
     built: [
       "A React front end and a Flask API. Signed-in users create events with a date and a list of wishes; other signed-in users browse those events and reserve individual items anonymously. Owners manage their own events and wishes; reservers get a page of everything they have committed to.",
@@ -189,7 +189,7 @@ export const projects: Project[] = [
     decisions: [
       {
         title: "Enforce anonymity in the serialiser, not the interface",
-        body: "The natural approach is to fetch the reservation and have the front end hide the name when the viewer is the owner. That is not privacy, it is a hidden div — anyone can open the network tab. Instead, the wish serialiser exposes reserved as a boolean derived from whether a reservation row exists, and never includes reserved_by. The identity does not leave the server on that endpoint, so there is nothing to hide in the client and no way for a UI change to leak it later.",
+        body: "The natural approach is to fetch the reservation and have the front end hide the name when the viewer is the owner. That does not actually hide anything: the name is still in the response, and anyone can open the network tab and read it. Instead, the wish serialiser exposes reserved as a boolean derived from whether a reservation row exists, and never includes reserved_by. The identity does not leave the server on that endpoint, so there is nothing to hide in the client and no way for a UI change to leak it later.",
       },
       {
         title: "Model reservations as a table with a unique constraint",
@@ -231,7 +231,7 @@ export const projects: Project[] = [
       },
     ],
     learned:
-      "Privacy is a schema and serialisation decision. If a fact is not supposed to reach a particular user, the durable place to enforce that is the boundary where data becomes JSON — not the component that renders it, which is one refactor away from leaking.",
+      "If something is not supposed to reach a particular user, the place to enforce that is where the data becomes JSON, not the component that renders it. A rule that lives in the UI is one refactor away from leaking.",
   },
 
   {
@@ -293,7 +293,7 @@ export const projects: Project[] = [
       },
       {
         title: "Let the worksheet create itself",
-        body: "Opening the tab raises WorksheetNotFound if it does not exist, so the code catches that, creates the worksheet and writes the header row. A new spreadsheet therefore works immediately with no setup instructions. Treating a missing resource as a state to reconcile rather than an error to report is the difference between a project someone else can run and one only I can.",
+        body: "Opening the tab raises WorksheetNotFound if it does not exist, so the code catches that, creates the worksheet and writes the header row. A new spreadsheet therefore works immediately with no setup instructions. Creating the missing tab instead of reporting an error is the difference between a project someone else can run and one only I can.",
       },
       {
         title: "Generate timestamp ids because a sheet has no primary key",
@@ -323,11 +323,11 @@ export const projects: Project[] = [
       },
       {
         title: "Right for the constraint, wrong for the product it resembles",
-        body: "Judged as “one person wants to own their workout log and I want zero operational cost”, this is the correct architecture. Judged as “a workout tracking product”, it is unshippable: no per-user isolation, no concurrency story, and a third-party quota on the critical path. The same code is a good decision and a bad decision depending on which of those it is trying to be, and being clear about which one I was building is the part I would carry into a team.",
+        body: "For one person who wants to own their workout log with no server to run, this is the right architecture. As a product for other people it does not work: there is no per-user isolation, no concurrency story, and a third-party quota sits on the critical path. The same code is the right answer to the first question and the wrong answer to the second, so it mattered that I was clear about which one I was building.",
       },
     ],
     learned:
-      "Picking a datastore is a question about access patterns and ownership, not about which database is best. A spreadsheet was the right answer to the question I actually had, and knowing precisely which requirement would invalidate it is more useful than having reached for Postgres by reflex.",
+      "Choosing a datastore is a question about access patterns and ownership, not about which database is best. A spreadsheet answered the question I actually had, and I would rather know exactly which requirement breaks it than have reached for Postgres by reflex.",
   },
 ];
 

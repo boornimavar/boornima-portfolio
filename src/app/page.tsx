@@ -141,7 +141,7 @@ export default function Home() {
         id="about"
         eyebrow="How I work"
         title="What I do differently now"
-        intro="Not a philosophy — each of these came from getting something wrong first, and each links to the project where you can check it."
+        intro="Each of these came from getting something wrong first. Each links to the project where you can check it."
         className="border-t border-rule"
       >
         <ol className="grid gap-10 sm:grid-cols-3">

@@ -59,7 +59,7 @@ export const principles: {
   },
   {
     title: "Prefer an invariant to a check",
-    body: "Wishlist Santa makes “one reserver per gift” a unique constraint in the schema rather than an if-statement that two concurrent requests can both pass. The database enforces what the application only hopes for.",
+    body: "Wishlist Santa makes “one reserver per gift” a unique constraint in the schema rather than an if-statement that two concurrent requests can both pass. The database rejects the second write; an if-statement can let both through.",
     proof: { label: "Wishlist Santa", slug: "wishlist-santa" },
   },
   {

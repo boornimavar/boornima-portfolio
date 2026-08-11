@@ -59,8 +59,12 @@ different — they are things that look careless rather than considered:
   results". Add an error state and a loading state — it is maybe thirty minutes,
   and it removes the one gap between what that repo's README promises and what
   the code does.
-- **`inventory-reorder-alert` exists twice** (`inventory-reorder-alert` and
-  `inventory-reorder-alertt`). Delete the typo'd empty one.
+- **`inventory-reorder-alert` exists twice.** Careful which one you touch: the
+  **typo'd `inventory-reorder-alertt` is the one holding the code**, and the
+  site's "Also built" link points at it. Rename `inventory-reorder-alertt` to
+  `inventory-reorder-alert` on GitHub (delete the empty one first to free the
+  name), then update the `repo` URL in `src/content/projects.ts`. GitHub
+  redirects renamed repos, but the site should not rely on that.
 - **`popcorn-` has a trailing dash and no README.** Rename or archive it.
 - **`fairshare` and `footsteps` still have the default Create React App
   README.** Either write two paragraphs each or make them private. A repo whose
@@ -135,9 +139,13 @@ human looks at you*. It does not put humans in front of you. What does:
 
 ## 7. What I still need from you to strengthen the site
 
-- **The deployed URL.** `boornima.dev` is a placeholder in `src/content/site.ts`
-  and in the résumé header — both marked with a `TODO`. Register the domain or
-  give me the deployment URL and I will update both.
+- **The deployed URL.** This is the one thing blocking the résumé from being
+  sendable. `boornima.dev` is a placeholder in `src/content/site.ts` (it feeds
+  the canonical URL, the sitemap and the Open Graph tags). I have **removed the
+  portfolio link from the résumé entirely** rather than ship a PDF that links to
+  a domain which does not resolve — a dead link on a résumé is worse than no
+  link. `resume/resume.html` has a commented-out line ready: put the real URL in,
+  run `npm run resume`, and it is back.
 - **Relocation.** Not on the site at all right now. "Open to relocation" widens
   the funnel considerably for junior roles concentrated in Bengaluru, Chennai and
   Hyderabad. Tell me which is true and I will add it beside the availability dot.
@@ -154,3 +162,11 @@ human looks at you*. It does not put humans in front of you. What does:
 - **Confirm Tailwind CSS.** I listed it under Front End on the résumé on the
   basis that this portfolio uses it. If you would rather not be asked about it in
   an interview yet, say so and I will move it to "Learning".
+- **Check the HSC dates.** Your resume gave 2020–2021 for the Higher Secondary
+  Certificate, which is normally a two-year course. I have carried the dates
+  through unchanged, but confirm them — a date a recruiter reads as wrong costs
+  more than the line is worth.
+- **I removed Java from the résumé skills.** It was on your old one, but nothing
+  in your projects or internships backs it up, and it was the only entry that
+  broke the rule that every claim on these documents is checkable. If you are
+  comfortable being interviewed on it, say so and I will put it back.

@@ -78,7 +78,9 @@
         font-size: 8.8pt;
         font-weight: bold;
         text-transform: uppercase;
-        letter-spacing: 1.5pt;
+        /* Kept low deliberately: wide tracking makes PDF text extraction
+           insert spaces between letters, so an ATS reads "F R O N T- E N D". */
+        letter-spacing: 0.3pt;
         color: var(--accent);
         margin-top: 2.5pt;
       }
@@ -108,7 +110,9 @@
         font-size: 8.5pt;
         font-weight: bold;
         text-transform: uppercase;
-        letter-spacing: 1.6pt;
+        /* Same reason as .role-line — headings must survive text extraction
+           as single words for a parser to recognise them. */
+        letter-spacing: 0.4pt;
         border-bottom: 0.7pt solid var(--rule);
         padding-bottom: 1.5pt;
         margin-top: 6.5pt;
@@ -229,8 +233,14 @@
   </head>
 
   <body>
-    <!-- TODO before sending: replace boornima.dev with the URL this portfolio
-         is actually deployed to. -->
+    <!-- ===================================================================
+         TODO — ADD YOUR PORTFOLIO URL HERE ONCE THE SITE IS DEPLOYED.
+
+         The portfolio link is deliberately absent right now: a résumé that
+         links to a domain that does not resolve is worse than one that does
+         not link at all. As soon as the site is live, uncomment the line
+         marked below, put the real URL in, and run `npm run resume`.
+         =================================================================== -->
     <header>
       <h1>Boornima S P</h1>
       <p class="role-line">
@@ -243,8 +253,10 @@
         ><a href="mailto:boornimavarna@gmail.com">boornimavarna@gmail.com</a>
       </p>
       <p class="contact contact-2">
-        <a href="https://boornima.dev">boornima.dev</a><span class="sep">|</span
-        ><a href="https://www.linkedin.com/in/boornimasp/"
+        <!-- Once deployed, restore this as the first item on the line:
+        <a href="https://YOUR-URL-HERE">your-url-here</a><span class="sep">|</span>
+        -->
+        <a href="https://www.linkedin.com/in/boornimasp/"
           >linkedin.com/in/boornimasp</a
         ><span class="sep">|</span
         ><a href="https://github.com/boornimavar">github.com/boornimavar</a>
@@ -266,7 +278,7 @@
       <p class="skill-row">
         <span class="skill-label">Languages</span
         ><span class="skill-values"
-          >JavaScript, Python, HTML5, CSS3, SQL, Ruby, Java</span
+          >JavaScript, Python, HTML5, CSS3, SQL, Ruby</span
         >
       </p>
       <p class="skill-row">
@@ -319,9 +331,8 @@
       <p class="place">Bengaluru, India</p>
       <ul>
         <li>
-          Built features across the Rails MVC stack — ActiveRecord models,
-          migrations, controllers and views — for internal web application
-          modules.
+          Worked across the Rails MVC stack — ActiveRecord models, migrations,
+          controllers and views — on internal web application features.
         </li>
         <li>
           Implemented CRUD functionality against PostgreSQL and MySQL, including
