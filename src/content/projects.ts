@@ -59,7 +59,7 @@ export const projects: Project[] = [
       "The API is on a free Render instance and sleeps when idle — the first search can take up to a minute to wake it.",
     repo: "https://github.com/boornimavar/searchable-user-directory",
     image: {
-      src: "/work/directory.png",
+      src: "/work/directory.webp",
       alt: "The directory showing a search field, a count of results, page 1 of 12, and a grid of user cards each with initials, name, email, city and country.",
       width: 1440,
       height: 1000,
@@ -157,7 +157,7 @@ export const projects: Project[] = [
       "Hosted on free Render instances that sleep when idle — the first load, and the first login after it, can take up to a minute.",
     repo: "https://github.com/boornimavar/wishlist-santa",
     image: {
-      src: "/work/wishlist.png",
+      src: "/work/wishlist.webp",
       alt: "The Wishlist Santa landing screen: the app name, the line about reserving gifts anonymously, and a combined login and register card.",
       width: 1440,
       height: 620,
@@ -258,7 +258,7 @@ export const projects: Project[] = [
       "The front end is on Netlify and the API on a free Render instance that sleeps — loading history may take a minute the first time.",
     repo: "https://github.com/boornimavar/workout-tracker",
     image: {
-      src: "/work/workout.png",
+      src: "/work/workout.webp",
       alt: "The Workout Tracker interface: fields for workout type, duration, intensity and notes, buttons to log a workout and load history, and a list of previously logged sessions with dates and durations.",
       width: 1440,
       height: 900,
