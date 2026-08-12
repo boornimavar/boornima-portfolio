@@ -1,6 +1,6 @@
 /**
- * Four inline SVGs instead of an icon dependency. All are decorative — the
- * surrounding text carries the meaning — so each is aria-hidden.
+ * Four inline SVGs instead of an icon dependency. All are decorative, since the
+ * surrounding text carries the meaning, so each one is aria-hidden.
  */
 
 type Props = { className?: string };

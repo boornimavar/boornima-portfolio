@@ -1,6 +1,6 @@
 /**
  * Every piece of copy and data on this site lives in src/content/.
- * Nothing here is generated at request time — edit a value, save, and the
+ * Nothing here is generated at request time. Edit a value, save, and the
  * page reflects it. This file holds identity, positioning, skills and CV data.
  */
 
@@ -10,12 +10,12 @@ export const site = {
    *  literal job titles, so the plain words appear here verbatim. */
   jobTitle: "Front-End Developer / Full-Stack Developer",
   /** The positioning line. Front-end first, because that is where the
-   *  strongest evidence is — but honest about the back-end work. */
+   *  strongest evidence is, while staying honest about the back-end work. */
   headline: "Front-end focused. Three full-stack apps shipped.",
   subhead:
     "React and JavaScript on the front end; Flask, Express, and Rails behind it.",
   intro:
-    "All three are deployed, and each one is written up below as a case study — including a React and Express directory that resolves search and pagination on the server rather than in the browser. Before that I spent four months in a Ruby on Rails codebase at DaySpring Technologies, and a summer building responsive interfaces from Figma handoffs. I am looking for my first full-time front-end or full-stack role.",
+    "All three are deployed, and each one is written up below as a case study. One of them is a React and Express directory that resolves search and pagination on the server rather than in the browser. Before that I spent four months in a Ruby on Rails codebase at DaySpring Technologies, and a summer building responsive interfaces from Figma handoffs. I am looking for my first full-time front-end or full-stack role.",
   availability: "Available for full-time roles",
   location: "India",
   url: "https://boornima.onslate.in",
@@ -34,7 +34,7 @@ export const site = {
    *  "built with Next.js and TypeScript" would read as careless. */
   sourceRepo: "",
   metaDescription:
-    "Boornima S P — front-end and full-stack developer. React, JavaScript, Flask, Express and Rails. Computer Science graduate with three development internships, looking for a first full-time role. Case studies on three shipped applications.",
+    "Boornima S P, front-end and full-stack developer. React, JavaScript, Flask, Express and Rails. Computer Science graduate with three development internships, looking for a first full-time role. Case studies on three shipped applications.",
 };
 
 /** The 15-second version, sitting beside the hero copy. A recruiter scanning
@@ -42,7 +42,7 @@ export const site = {
 export const quickFacts: { label: string; value: string }[] = [
   { label: "Looking for", value: "Junior front-end or full-stack, full-time" },
   { label: "Degree", value: "B.E. Computer Science, 2025" },
-  { label: "Experience", value: "3 internships — Rails, Python, front-end" },
+  { label: "Experience", value: "3 internships: Rails, Python, front-end" },
   { label: "Strongest in", value: "React, JavaScript, Flask" },
   { label: "Based in", value: "Tamil Nadu, India" },
 ];
@@ -61,7 +61,7 @@ export const principles: {
   },
   {
     title: "Prefer an invariant to a check",
-    body: "Wishlist Santa makes “one reserver per gift” a unique constraint in the schema rather than an if-statement that two concurrent requests can both pass. The database rejects the second write; an if-statement can let both through.",
+    body: "Wishlist Santa makes “one reserver per gift” a unique constraint in the schema rather than an if-statement that two concurrent requests can both pass. The database rejects the second write. An if-statement can let both through.",
     proof: { label: "Wishlist Santa", slug: "wishlist-santa" },
   },
   {
@@ -90,7 +90,7 @@ export const experience: Role[] = [
     start: "Jan 2026",
     end: "Apr 2026",
     bullets: [
-      "Worked in a Ruby on Rails codebase across the full MVC path — ActiveRecord models, migrations, controllers and views — for internal web application features.",
+      "Worked in a Ruby on Rails codebase across the full MVC path, writing ActiveRecord models, migrations, controllers and views for internal web application features.",
       "Wrote CRUD functionality against PostgreSQL and MySQL, including the migrations needed to change schemas without dropping existing rows.",
       "Reproduced and debugged issues raised during development, then verified the fix before handing work back for review.",
       "Worked in a Git and GitHub branch-and-review flow, and supported deployments of project updates.",

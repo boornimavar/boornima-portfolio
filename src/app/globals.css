@@ -159,7 +159,7 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   Scroll reveal — a scroll-driven CSS animation, no JavaScript involved.
+   Scroll reveal: a scroll-driven CSS animation, no JavaScript involved.
 
    This started as an IntersectionObserver that toggled a class. It worked, but
    the failure mode was unacceptable: the hidden state was applied up front, so
@@ -168,7 +168,7 @@ body {
    page.
 
    `animation-timeline: view()` drives the same animation from scroll position
-   instead. Both guards fail safe — where the property is unsupported, or the
+   instead. Both guards fail safe. Where the property is unsupported, or the
    reader prefers reduced motion, no animation is declared at all and the
    content is simply visible.
    --------------------------------------------------------------------------- */
@@ -190,14 +190,14 @@ body {
       animation: reveal-in linear both;
       animation-timeline: view();
       /* Plays as the element enters, and is finished well before it is
-         centred — anything already on screen at load starts complete. */
+         centred, so anything already on screen at load starts complete. */
       animation-range: entry 0% entry 45%;
     }
   }
 }
 
 /* ---------------------------------------------------------------------------
-   Print — a case study printed from the browser should still be readable.
+   Print: a case study printed from the browser should still be readable.
    --------------------------------------------------------------------------- */
 
 @media print {

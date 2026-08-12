@@ -4,7 +4,7 @@ import type { Project } from "@/content/projects";
 import { ArrowIcon, ExternalIcon } from "@/components/icons";
 
 /**
- * The whole card is clickable, but only the title is a real link — a stretched
+ * The whole card is clickable, but only the title is a real link. A stretched
  * pseudo-element covers the card. Repo and demo links sit above that overlay so
  * they stay independently clickable, and the keyboard order stays sane:
  * case study, then demo, then repo.
@@ -27,7 +27,7 @@ export function ProjectCard({
             add an unnamed link to the accessibility tree.
 
             The three apps have different natural proportions, so the cards crop
-            to one shared ratio from the top — the useful part of a screenshot
+            to one shared ratio from the top, since the useful part of a screenshot
             is always the top of the page. */}
         <div className="aspect-16/10 overflow-hidden rounded-md border border-rule bg-surface">
           <Image

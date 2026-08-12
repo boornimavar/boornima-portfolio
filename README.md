@@ -1,10 +1,10 @@
-# boornima.dev — portfolio
+# Portfolio: boornima.onslate.in
 
 Personal site and case studies for Boornima S P, front-end / full-stack
 developer.
 
 Built with Next.js 16 (App Router), TypeScript and Tailwind CSS v4. Every route
-is prerendered to static HTML — there is no database, no API and no runtime data
+is prerendered to static HTML: there is no database, no API and no runtime data
 fetching.
 
 ```sh
@@ -47,7 +47,7 @@ public/
   work/*.webp           product screenshots (pre-compressed; see next.config.ts)
   Boornima_SP_...pdf    the résumé the site links to
 resume/
-  resume.html           résumé source — see resume/README.md
+  resume.html           résumé source: see resume/README.md
 scripts/
   build-resume.sh       prints the résumé to PDF via headless Chrome
   og.html               source for the social preview card
@@ -60,7 +60,7 @@ the split exists: content changes should never require touching layout.
 
 ## Design decisions worth knowing
 
-- **Only four dependencies** — `next`, `react`, `react-dom`, `tailwindcss`.
+- **Only four dependencies**: `next`, `react`, `react-dom`, `tailwindcss`.
   No animation library, no icon package, no UI kit, no CMS.
 - **Two fonts**, loaded via `next/font` so they are self-hosted rather than
   fetched from Google at runtime: Inter for everything you read, Instrument
@@ -78,7 +78,7 @@ the split exists: content changes should never require touching layout.
   Escape-to-close and focus return, `aria-live` on the copy confirmation, real
   alt text on the screenshots, and decorative images and icons hidden from the
   accessibility tree.
-- **The scroll reveal is pure CSS** — `animation-timeline: view()`, no
+- **The scroll reveal is pure CSS**: `animation-timeline: view()`, no
   JavaScript. It started as an IntersectionObserver that toggled a class, but
   that version applied `opacity: 0` up front, so a failed bundle would have left
   every section below the fold permanently invisible. The CSS version is wrapped
@@ -101,12 +101,12 @@ Reasonable questions, and where the answer is:
 - *What does `generateStaticParams` do?* Returns the three known slugs at build
   time so each case study becomes a static HTML file rather than being rendered
   per request.
-- *Why is `SiteHeader` a client component?* It holds state — scroll position
+- *Why is `SiteHeader` a client component?* It holds state: scroll position
   and whether the mobile menu is open. `page.tsx` holds no state, so it stays a
   server component and ships no JavaScript.
 - *What is `@theme inline` doing?* Exposes the CSS custom properties to
   Tailwind so `text-ink-2` and `bg-paper` resolve to `var(--ink-2)` and
-  `var(--paper)` — which is what lets one media query re-theme the whole site.
+  `var(--paper)`, which is what lets one media query re-theme the whole site.
 - *Where is the content?* `src/content/`. Nothing is fetched at runtime.
-- *Why `images.unoptimized`?* See above — the deploy target has no image
+- *Why `images.unoptimized`?* See above: the deploy target has no image
   optimizer, so the images are optimised at build time by hand instead.

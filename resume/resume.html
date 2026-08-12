@@ -2,19 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Boornima S P — Front-End Developer / Full-Stack Developer</title>
+    <title>Boornima S P | Front-End Developer / Full-Stack Developer</title>
     <style>
       /* ----------------------------------------------------------------------
          ATS-safe by construction:
            - one column, no tables, no floats, no multi-column layout
            - no images, no icons, no logos, no skill bars
            - real selectable text throughout
-           - web-safe fonts only (Georgia for the name, Arial for the rest) so
+           - web-safe fonts only (Georgia for the name, Arial for the rest), so
              nothing is substituted or scrambled
            - standard section headings a parser recognises
            - one page
 
-         Colour and font choice do not affect parsing — an ATS reads the text
+         Colour and font choice do not affect parsing, since an ATS reads the text
          layer. What breaks parsers is columns, tables and text inside images,
          none of which appear here.
 
@@ -110,7 +110,7 @@
         font-size: 8.5pt;
         font-weight: bold;
         text-transform: uppercase;
-        /* Same reason as .role-line — headings must survive text extraction
+        /* Same reason as .role-line: headings must survive text extraction
            as single words for a parser to recognise them. */
         letter-spacing: 0.4pt;
         border-bottom: 0.7pt solid var(--rule);
@@ -122,7 +122,7 @@
       /* Entries -------------------------------------------------------------
          The heading row is flex only so dates can sit flush right. It is two
          spans of text in reading order, not a table, so a parser still reads
-         "Company — Title  Dates" as a single line. */
+         "Company, Title, Dates" as a single line. */
       .entry {
         margin-bottom: 4pt;
       }
@@ -143,8 +143,8 @@
         font-weight: bold;
       }
 
-      /* The role sits inside the same line as the organisation, unbolded, so
-         the eye lands on the company first and the title reads as apposition. */
+      /* The role sits on the same line as the organisation, unbolded, so the eye
+         lands on the company first and the title reads as apposition. */
       .org .title {
         font-weight: normal;
       }
@@ -265,6 +265,80 @@
       Front-End or Full-Stack Developer role.
     </p>
 
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org"
+          >DaySpring Technologies
+          <span class="title">· Software Developer Intern</span></span
+        >
+        <span class="dates">Jan 2026 – Apr 2026</span>
+      </div>
+      <p class="place">Bengaluru, India</p>
+      <ul>
+        <li>
+          Worked across the Rails MVC stack, writing ActiveRecord models,
+          migrations, controllers and views for internal web application features.
+        </li>
+        <li>
+          Implemented CRUD functionality against PostgreSQL and MySQL, including
+          migrations that changed schemas without discarding existing data.
+        </li>
+        <li>
+          Reproduced and debugged development issues, verifying each fix before
+          submitting it for code review in a Git and GitHub branch-and-review
+          flow, and supported deployment of project updates.
+        </li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org"
+          >Matt Engineering Solutions
+          <span class="title">· Python Developer Intern</span></span
+        >
+        <span class="dates">Mar 2025 – May 2025</span>
+      </div>
+      <p class="place">Vadasery, India</p>
+      <ul>
+        <li>
+          Automated repetitive data-processing tasks with Python scripts
+          consuming REST APIs and local files.
+        </li>
+        <li>
+          Developed Flask applications with multiple routes and server-rendered
+          dynamic content.
+        </li>
+        <li>
+          Refactored procedural scripts into reusable object-oriented modules,
+          replacing per-task duplication.
+        </li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org"
+          >Feathers Softwares
+          <span class="title">· Front-End Developer Intern</span></span
+        >
+        <span class="dates">May 2024 – Jun 2024</span>
+      </div>
+      <p class="place">Nagercoil, India</p>
+      <ul>
+        <li>
+          Built responsive pages from Figma designs using HTML5, CSS3, Bootstrap
+          and JavaScript, matching the spacing and type scale in the handoff.
+        </li>
+        <li>
+          Resolved cross-browser layout inconsistencies and improved behaviour
+          on small screens.
+        </li>
+      </ul>
+    </div>
+
     <h2>Technical Skills</h2>
     <div>
       <p class="skill-row">
@@ -308,106 +382,6 @@
           Hugging Face LLM Course</span
         >
       </p>
-    </div>
-
-    <h2>Experience</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="org"
-          >DaySpring Technologies
-          <span class="title">— Software Developer Intern</span></span
-        >
-        <span class="dates">Jan 2026 – Apr 2026</span>
-      </div>
-      <p class="place">Bengaluru, India</p>
-      <ul>
-        <li>
-          Worked across the Rails MVC stack — ActiveRecord models, migrations,
-          controllers and views — on internal web application features.
-        </li>
-        <li>
-          Implemented CRUD functionality against PostgreSQL and MySQL, including
-          migrations that changed schemas without discarding existing data.
-        </li>
-        <li>
-          Reproduced and debugged development issues, verifying each fix before
-          submitting it for code review in a Git and GitHub branch-and-review
-          flow, and supported deployment of project updates.
-        </li>
-      </ul>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="org"
-          >Matt Engineering Solutions
-          <span class="title">— Python Developer Intern</span></span
-        >
-        <span class="dates">Mar 2025 – May 2025</span>
-      </div>
-      <p class="place">Vadasery, India</p>
-      <ul>
-        <li>
-          Automated repetitive data-processing tasks with Python scripts
-          consuming REST APIs and local files.
-        </li>
-        <li>
-          Developed Flask applications with multiple routes and server-rendered
-          dynamic content.
-        </li>
-        <li>
-          Refactored procedural scripts into reusable object-oriented modules,
-          replacing per-task duplication.
-        </li>
-      </ul>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="org"
-          >Feathers Softwares
-          <span class="title">— Front-End Developer Intern</span></span
-        >
-        <span class="dates">May 2024 – Jun 2024</span>
-      </div>
-      <p class="place">Nagercoil, India</p>
-      <ul>
-        <li>
-          Built responsive pages from Figma designs using HTML5, CSS3, Bootstrap
-          and JavaScript, matching the spacing and type scale in the handoff.
-        </li>
-        <li>
-          Resolved cross-browser layout inconsistencies and improved behaviour
-          on small screens.
-        </li>
-      </ul>
-    </div>
-
-    <h2>Education</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="org"
-          >University College of Engineering, Nagercoil
-          <span class="title"
-            >— B.E. Computer Science &amp; Engineering</span
-          ></span
-        >
-        <span class="dates"
-          >CGPA 7.8/10<span class="sep">|</span>2021 – 2025</span
-        >
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="org"
-          >Sri Ramji Matriculation School
-          <span class="title">— Higher Secondary Certificate</span></span
-        >
-        <span class="dates">93.6%<span class="sep">|</span>2020 – 2021</span>
-      </div>
     </div>
 
     <h2>Projects</h2>
@@ -487,6 +461,32 @@
           spreadsheet works on first run.
         </li>
       </ul>
+    </div>
+
+    <h2>Education</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org"
+          >University College of Engineering, Nagercoil
+          <span class="title"
+            >· B.E. Computer Science &amp; Engineering</span
+          ></span
+        >
+        <span class="dates"
+          >CGPA 7.8/10<span class="sep">|</span>2021 – 2025</span
+        >
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org"
+          >Sri Ramji Matriculation School
+          <span class="title">· Higher Secondary Certificate</span></span
+        >
+        <span class="dates">93.6%<span class="sep">|</span>2020 – 2021</span>
+      </div>
     </div>
 
   </body>

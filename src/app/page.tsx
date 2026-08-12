@@ -20,7 +20,7 @@ export default function Home() {
       {/* ---------------------------------------------------------------- Hero
           Everything a recruiter needs in the first screen: who, what kind of
           developer, the evidence, availability, and the two actions they might
-          take. No typing animation — the headline is in the HTML, so it is
+          take. No typing animation: the headline is in the HTML, so it is
           there for search engines and on the first paint. */}
       <section className="mx-auto max-w-6xl px-5 pt-14 pb-4 sm:px-8 sm:pt-24">
         <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -40,7 +40,7 @@ export default function Home() {
         {/* Broken on the sentence boundary rather than left to wrap, so the
             second sentence starts a line instead of orphaning its last word.
             Derived from the single headline string, so there is nothing to keep
-            in sync — a one-sentence headline simply renders as one line. */}
+            in sync. A one-sentence headline simply renders as one line. */}
         <h1 className="display mt-5 text-[2.5rem] leading-[1.03] sm:text-6xl lg:text-[4.25rem]">
           {site.headline.split(/(?<=\.)\s+/).map((line) => (
             <span key={line} className="block">
@@ -171,7 +171,7 @@ export default function Home() {
         id="experience"
         eyebrow="Experience"
         title="Internships"
-        intro="Three internships across the stack — a Rails codebase, Python automation, and front-end work from Figma handoffs. I have not held a full-time role yet; this is what I did in the ones I have had."
+        intro="Three internships across the stack: a Rails codebase, Python automation, and front-end work from Figma handoffs. I have not held a full-time role yet, so this is what I did in the ones I have had."
         className="border-t border-rule"
       >
         <div className="flex flex-col gap-12">
@@ -183,7 +183,7 @@ export default function Home() {
             >
               <div className="sm:col-span-4">
                 <p className="mono text-ink-3">
-                  {role.start} — {role.end}
+                  {role.start} – {role.end}
                 </p>
                 <h3 className="mt-2 text-lg font-medium">{role.company}</h3>
                 <p className="text-sm text-ink-2">{role.title}</p>
@@ -266,7 +266,7 @@ export default function Home() {
                   className="grid gap-2 border-t border-rule pt-6 sm:grid-cols-12 sm:gap-6"
                 >
                   <p className="mono text-ink-3 sm:col-span-4">
-                    {e.start} — {e.end}
+                    {e.start} – {e.end}
                   </p>
                   <div className="sm:col-span-8">
                     <h3 className="font-medium">{e.credential}</h3>
@@ -300,7 +300,7 @@ export default function Home() {
         id="contact"
         eyebrow="Contact"
         title="Hiring for a junior front-end or full-stack role?"
-        intro="I am looking for my first full-time position and I reply to everything. The fastest way to reach me is email — or take the résumé and the code with you."
+        intro="I am looking for my first full-time position and I reply to everything. The fastest way to reach me is email, or take the résumé and the code with you."
         className="border-t border-rule"
       >
         <div className="grid gap-10 sm:grid-cols-12">

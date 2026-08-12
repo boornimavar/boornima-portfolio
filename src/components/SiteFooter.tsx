@@ -12,7 +12,7 @@ export function SiteFooter() {
           TypeScript
           {site.sourceRepo ? (
             <>
-              {" — "}
+              {", "}
               <a
                 href={site.sourceRepo}
                 className="link"

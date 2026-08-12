@@ -7,7 +7,7 @@ import { site } from "@/content/site";
 import { FlowDiagram } from "@/components/FlowDiagram";
 import { ArrowLeftIcon, ExternalIcon } from "@/components/icons";
 
-/* Three known slugs, generated at build time — every case study is static HTML. */
+/* Three known slugs, generated at build time, so every case study is static HTML. */
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -22,19 +22,19 @@ export async function generateMetadata({
   if (!project) return { title: "Not found" };
 
   return {
-    title: `${project.name} — case study`,
+    title: `${project.name} case study`,
     description: project.tagline,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       type: "article",
-      title: `${project.name} — ${site.name}`,
+      title: `${project.name} | ${site.name}`,
       description: project.tagline,
       url: `/work/${project.slug}`,
       images: [{ url: project.image.src, width: project.image.width, height: project.image.height, alt: project.image.alt }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.name} — ${site.name}`,
+      title: `${project.name} | ${site.name}`,
       description: project.tagline,
       images: [project.image.src],
     },

@@ -85,7 +85,7 @@ export function SiteHeader() {
             {open ? "Close menu" : "Open menu"}
           </span>
           {/* Two lines that become an X. Decorative, so hidden from the
-              accessibility tree — the button's own label carries the meaning. */}
+              accessibility tree, since the button's own label carries it. */}
           <span aria-hidden="true" className="relative block h-3 w-5">
             <span
               className={`absolute left-0 block h-px w-5 bg-ink transition-transform duration-200 ${

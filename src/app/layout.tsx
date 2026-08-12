@@ -7,7 +7,7 @@ import "./globals.css";
 
 /* Two families, each with a job: Inter carries every word you actually read,
    Instrument Serif is reserved for display moments. Loaded through next/font,
-   which self-hosts them — no request to Google at runtime, no layout shift. */
+   which self-hosts them: no request to Google at runtime, no layout shift. */
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   /* The literal job titles appear in the title tag because recruiters and
      applicant tracking systems search for role names, not for taglines. */
   title: {
-    default: `${site.name} — Front-End Developer / Full-Stack Developer`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} | Front-End Developer / Full-Stack Developer`,
+    template: `%s | ${site.name}`,
   },
   description: site.metaDescription,
   keywords: [
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — Front-End Developer / Full-Stack Developer`,
+    title: `${site.name} | Front-End Developer / Full-Stack Developer`,
     description: site.metaDescription,
     url: site.url,
     locale: "en_IN",
@@ -57,13 +57,13 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: `${site.name} — front-end focused developer, three full-stack apps shipped`,
+        alt: `${site.name}, front-end focused developer, three full-stack apps shipped`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Front-End Developer / Full-Stack Developer`,
+    title: `${site.name} | Front-End Developer / Full-Stack Developer`,
     description: site.metaDescription,
     images: ["/og.png"],
   },
@@ -102,7 +102,7 @@ function PersonSchema() {
   return (
     <script
       type="application/ld+json"
-      // Static, author-controlled object — no user input reaches this.
+      // Static, author-controlled object. No user input reaches this.
       dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
     />
   );
