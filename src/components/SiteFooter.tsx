@@ -9,15 +9,20 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p>
           © {new Date().getFullYear()} {site.name}. Built with Next.js and
-          TypeScript —{" "}
-          <a
-            href={site.sourceRepo}
-            className="link"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            source
-          </a>
+          TypeScript
+          {site.sourceRepo ? (
+            <>
+              {" — "}
+              <a
+                href={site.sourceRepo}
+                className="link"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                source
+              </a>
+            </>
+          ) : null}
           .
         </p>
         <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">

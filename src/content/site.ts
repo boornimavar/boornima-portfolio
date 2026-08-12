@@ -18,7 +18,7 @@ export const site = {
     "All three are deployed, and each one is written up below as a case study — including a React and Express directory that resolves search and pagination on the server rather than in the browser. Before that I spent four months in a Ruby on Rails codebase at DaySpring Technologies, and a summer building responsive interfaces from Figma handoffs. I am looking for my first full-time front-end or full-stack role.",
   availability: "Available for full-time roles",
   location: "India",
-  url: "https://boornima.dev",
+  url: "https://boornima.onslate.in",
   email: "boornimavarna@gmail.com",
   /** Phone deliberately stays off the public site to avoid scraping.
    *  It is on the resume, where the audience is already qualified. */
@@ -28,9 +28,11 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/boornimasp/",
   linkedinHandle: "linkedin.com/in/boornimasp",
   resumePath: "/Boornima_SP_Frontend_Developer.pdf",
-  /** Where this site's own source lives. Shown in the footer, because a
-   *  portfolio that hides its own code is a strange thing for a developer. */
-  sourceRepo: "https://github.com/boornimavar/portfolio",
+  /** Set this to the public repo for this site and the footer will link to it.
+   *  Left empty deliberately: the only repo at github.com/boornimavar/portfolio
+   *  is the old single-file HTML site, and linking to that from a line that says
+   *  "built with Next.js and TypeScript" would read as careless. */
+  sourceRepo: "",
   metaDescription:
     "Boornima S P — front-end and full-stack developer. React, JavaScript, Flask, Express and Rails. Computer Science graduate with three development internships, looking for a first full-time role. Case studies on three shipped applications.",
 };
