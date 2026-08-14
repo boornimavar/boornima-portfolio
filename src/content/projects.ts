@@ -36,95 +36,96 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "user-directory",
-    name: "Searchable User Directory",
+    slug: "doc-assistant",
+    name: "AI-Powered Documentation Assistant",
     tagline:
-      "A people directory where search and pagination are resolved by the database, not the browser.",
+      "A support-style chat widget that finds the documentation answering a plain-English question, matching on meaning rather than on keywords.",
     year: "2026",
-    role: "Sole developer: front end, API and schema",
-    timeline: "Jul 2026",
-    stack: ["React", "Express", "MongoDB", "Vite"],
+    role: "Sole developer: retrieval backend, docs site and chat widget",
+    timeline: "2026",
+    stack: ["Python", "Flask", "sentence-transformers", "React"],
     fullStack: [
+      "Python",
+      "Flask",
+      "MongoDB",
+      "sentence-transformers",
+      "PyTorch",
       "React",
-      "Vite",
       "Axios",
-      "Node.js",
-      "Express 5",
-      "MongoDB Atlas",
-      "Mongoose",
-      "Faker",
     ],
-    live: "https://searchable-user-directory.vercel.app",
     liveNote:
-      "The API runs on a free Render instance and sleeps when idle, so the first search can take up to a minute to wake it.",
-    repo: "https://github.com/boornimavar/searchable-user-directory",
+      "Not deployed: it runs locally. The embedding model loads into memory at startup and pulls in PyTorch, which a free host does not fit comfortably, so the repository, with a seed script and a one-command backend, is the way to run it.",
+    repo: "https://github.com/boornimavar/doc-assistant-ai",
     image: {
-      src: "/work/directory.webp",
-      alt: "The directory showing a search field, a count of results, page 1 of 12, and a grid of user cards each with initials, name, email, city and country.",
+      src: "/work/doc-assistant.webp",
+      alt: "A documentation site with a floating chat widget in the bottom-right corner; a plain-English question in the widget returns the matching help article.",
       width: 1440,
       height: 1000,
     },
     tldr: [
-      "Search and pagination both run in MongoDB, so the browser only ever holds ten records instead of the whole collection.",
-      "A custom useDebounce hook collapses a burst of keystrokes into one request. Typing an eight-letter name costs one round trip, not eight.",
-      "The Express side is split into routes, controllers and models, with an ObjectId guard that turns a would-be 500 into a 400.",
+      "Semantic search, not keywords: the question and every document are turned into embeddings with a sentence-transformers model and matched by cosine similarity, so a question worded nothing like the article still finds it.",
+      "A relevance threshold means that when nothing matches well enough, the assistant says it cannot help instead of returning the closest wrong answer.",
+      "Retrieval, not generation: the answer is the real document content, so no model invents text and there is no paid API key needed to run it.",
     ],
     problem: [
-      "A directory looks finished long before it is correct. The easy version fetches every person once, keeps them in React state, and filters the array on each keystroke. With the 120 records I seeded, that version is indistinguishable from the right one. It is fast, the search feels instant, and nothing looks broken.",
-      "It fails in two directions. The payload grows with the collection, so a page that loads instantly at 120 people takes seconds at 120,000. And filtering in the client does work on every keystroke, which becomes one HTTP request per character if you move it to the server without thinking. I wanted the version that stays correct as the data grows.",
+      "A help center only helps if you already know what the article is called. Keyword search fails the exact case where people need help most: they describe a problem in their own words, like turning on two-factor auth, while the docs say enable 2FA, so the search returns nothing and they give up.",
+      "I wanted the widget you see on SaaS products, where you ask in plain English and get the right article back, and I wanted to build the retrieval half honestly rather than handing the whole question to an LLM. That meant the matching had to work on meaning, and it had to know when it had no good answer.",
     ],
     built: [
-      "A React front end built with Vite, and an Express API backed by MongoDB Atlas. Users are listed ten per page, searchable by name or email, with a detail view for a single person.",
-      "The part that matters is the contract between the two halves. The front end never receives a list it did not ask for. It sends a query, a page number and a limit, and gets back exactly that page plus the metadata it needs to draw the pagination controls.",
+      "A small documentation site in React with a floating chat widget in the corner, and a Flask backend that does the search. Eight sample articles, covering account setup, billing, 2FA, API keys and so on, live in MongoDB and are loaded by a seed script.",
+      "On startup the backend pre-computes an embedding for every document with the multi-qa-MiniLM-L6-cos-v1 model. A question is embedded the same way and compared against all of them by cosine similarity, and the best match above a threshold is returned in full. Greetings and vague input are answered directly instead of being pushed through the search.",
     ],
     architecture: {
       nodes: [
-        { label: "React + Vite", sub: "debounced input, page state" },
-        { label: "GET /users", sub: "?search &page &limit" },
-        { label: "Express", sub: "routes → controllers" },
-        { label: "MongoDB", sub: "$or regex, skip/limit" },
+        { label: "React docs + widget", sub: "article view, chat box" },
+        { label: "Flask /ask", sub: "embeds the question" },
+        { label: "vector_store", sub: "cosine vs. all docs" },
+        { label: "MongoDB", sub: "8 seeded articles" },
       ],
       caption:
-        "One request per settled query. The response carries users, totalUsers, currentPage and totalPages, so the client renders pagination without a second call.",
+        "Every document is embedded once at startup and held in memory. Each question is embedded and scored against them, and only a match above the relevance threshold comes back, returned as the full source article.",
     },
     decisions: [
       {
-        title: "Filter and page in the query, not in JavaScript",
-        body: "GET /users takes search, page and limit. The controller builds one Mongo filter, an $or across name and email with a case-insensitive regex, and applies skip and limit to it. The important detail is that countDocuments runs against that same filter rather than the whole collection, so totalPages describes the filtered results. Counting all documents instead is the bug that makes a search for one person still render forty page buttons.",
+        title: "Match on meaning, not on words",
+        body: "Both the question and every document are encoded by a sentence-transformers model, multi-qa-MiniLM-L6-cos-v1, and compared by cosine similarity, so a question worded nothing like the article can still find it. That is the whole reason to do this instead of keyword search, which only works when the user already guesses the vocabulary the docs happen to use.",
       },
       {
-        title: "Debounce the input, and reset the page when the query changes",
-        body: "A 500ms useDebounce hook fires a request when typing settles instead of on each character. That exposed a second bug. If you are on page 4 and then type a search matching one page of results, you stay on page 4 and see an empty grid. A separate effect keyed on the debounced value pushes the page back to 1, so the two pieces of state cannot disagree.",
+        title: "Refuse to answer below a relevance threshold",
+        body: "Cosine similarity always produces a closest document, even for a question the docs do not cover, and returning it anyway is how these systems produce confident nonsense. A similarity threshold drops matches that are not good enough, so when nothing is genuinely relevant the assistant says so. An honest refusal is worth more than a wrong answer delivered with certainty.",
       },
       {
-        title: "Split the API into routes, controllers and models",
-        body: "Three endpoints do not need architecture, but they were a cheap place to practise it. Route wiring, request handling and the schema each live in one file, so adding a sort parameter later means touching the controller and nothing else. Putting all of it in server.js is faster to write, and it is the habit that makes a codebase unpleasant right when it starts to matter.",
+        title: "Retrieval, not generation, on purpose",
+        body: "The answer is the real document content, returned verbatim, with no LLM synthesising new text. That was a deliberate scope choice: it keeps the project runnable by anyone with no paid API key, and every answer is exactly something a person wrote rather than a paraphrase that might drift. The cost is that answers are whole articles rather than one tailored sentence, which is the first thing a generation layer would improve.",
       },
       {
-        title: "Validate the id before asking the database about it",
-        body: "Passing a malformed string to findById makes Mongoose throw a CastError, which surfaces as a 500, so the API reports a server error for what was really a bad request. Checking mongoose.Types.ObjectId.isValid first returns a 400 with a clear message, and leaves 500 for cases where the server really is at fault.",
+        title: "Embed the documents once, at startup",
+        body: "vector_store.py loads every document and embeds it when the server starts, rather than re-embedding on each request. Only the incoming question is encoded per request and then compared against the pre-computed set. For a fixed set of documents that is the right shape, and it front-loads the heavy model load into startup instead of the request path.",
       },
     ],
     challenge: {
-      title: "Two pieces of state that quietly disagreed",
+      title: "Telling a genuine no-match apart from a weak one",
       body: [
-        "The interaction between search and pagination is the part I got wrong first, and it never threw an error. Search worked. Pagination worked. Used together, the grid would sometimes render empty with nothing in the console, nothing in the network tab, and a perfectly valid API response containing zero results.",
-        "The cause was that page and search were separate pieces of state that were only meaningful together. Page 4 is a valid number and “anna” is a valid query, but page 4 of the results for “anna” does not exist, and nothing in the code owned that relationship. The fix is three lines. What I took from it is that when two pieces of state are only correct in combination, something has to keep them consistent, and an empty array is not the same thing as a failed request.",
-        "Seeding 120 users with Faker rather than typing in three is what made this findable at all. With three records every page is page one, so an off-by-one in the skip arithmetic has nowhere to show up.",
+        "The interesting failure is not retrieval that works, it is retrieval that answers when it should stay silent. Because similarity always yields a top-ranked document, without a cutoff the assistant answers every question, including the ones the documentation simply does not address, with whatever ranked first.",
+        "Setting the threshold is a judgement call rather than a formula: too low and irrelevant articles slip through, too high and real questions phrased oddly get rejected. Small talk made it sharper. A greeting is not a documentation question and should not be scored against the docs at all, so greetings and vague input are handled before the search runs instead of being forced through it.",
       ],
     },
     tradeoffs: [
       {
-        title: "Regex search is right here and will not scale forever",
-        body: "A case-insensitive regex needs no extra infrastructure and does substring matching, which is what a directory search should do. But a contains-style regex cannot make efficient use of a standard index, so the query cost grows with the collection. Past roughly a hundred thousand documents I would move to a MongoDB text index, or Atlas Search if ranking and typo tolerance mattered. Both are more capability than this project needed, and both cost setup and a schema commitment.",
+        title: "Answers are whole documents, not tailored replies",
+        body: "With no generation step, the assistant returns the matching article in full rather than the single sentence that answers the question. That is honest, cheap, and never invents anything, but it asks the reader to find the relevant line themselves. Adding a generation layer over the retrieved passage is the obvious next step, and it is exactly what would turn this from retrieval into full RAG.",
       },
       {
-        title: "Offset pagination buys page numbers and gives up stability",
-        body: "skip and limit produce real page numbers, which is what the interface shows and what people expect from a directory. The costs are known. The database walks and discards the skipped documents, so deep pages get slower, and if records are inserted while someone is browsing, rows can repeat or be skipped across page boundaries. Cursor pagination fixes both and cannot express “page 7 of 40”. For a browsable directory I would make the same call again.",
+        title: "Sentence-split chunking will not scale past a small doc set",
+        body: "With eight topics, treating a whole document as the unit works. On a real product's documentation it would not: a long article becomes one embedding that blurs several topics together and matching gets coarse. Scaling means splitting documents into smaller passages, which the current sentence-level approach does not really do.",
+      },
+      {
+        title: "Not deployed, and the model is why",
+        body: "The other projects are live; this one runs locally. The embedding model loads into memory at startup and pulls in PyTorch, which does not sit comfortably on a free host, and I chose to spend the time on the retrieval logic rather than on fighting the deployment. The repository, with a seed script and a one-command backend, is how it is meant to be run.",
       },
     ],
     learned:
-      "Where a feature runs is a design decision, not an implementation detail. Client-side and server-side search look the same to the person using them and are completely different underneath, and on a small dataset the wrong one looks fine.",
+      "A retrieval system's honesty lives in its threshold. The hard part was not finding the best match, since cosine similarity does that, but deciding when the best match still is not good enough to show, because that is the line between a helpful assistant and a confident wrong one.",
   },
 
   {
@@ -319,6 +320,98 @@ export const projects: Project[] = [
     ],
     learned:
       "Choosing a datastore is a question about access patterns and ownership, not about which database is best. A spreadsheet answered the question I actually had, and I would rather know exactly which requirement breaks it than have reached for Postgres by reflex.",
+  },
+
+  {
+    slug: "user-directory",
+    name: "Searchable User Directory",
+    tagline:
+      "A people directory where search and pagination are resolved by the database, not the browser.",
+    year: "2026",
+    role: "Sole developer: front end, API and schema",
+    timeline: "Jul 2026",
+    stack: ["React", "Express", "MongoDB", "Vite"],
+    fullStack: [
+      "React",
+      "Vite",
+      "Axios",
+      "Node.js",
+      "Express 5",
+      "MongoDB Atlas",
+      "Mongoose",
+      "Faker",
+    ],
+    live: "https://searchable-user-directory.vercel.app",
+    liveNote:
+      "The API runs on a free Render instance and sleeps when idle, so the first search can take up to a minute to wake it.",
+    repo: "https://github.com/boornimavar/searchable-user-directory",
+    image: {
+      src: "/work/directory.webp",
+      alt: "The directory showing a search field, a count of results, page 1 of 12, and a grid of user cards each with initials, name, email, city and country.",
+      width: 1440,
+      height: 1000,
+    },
+    tldr: [
+      "Search and pagination both run in MongoDB, so the browser only ever holds ten records instead of the whole collection.",
+      "A custom useDebounce hook collapses a burst of keystrokes into one request. Typing an eight-letter name costs one round trip, not eight.",
+      "The Express side is split into routes, controllers and models, with an ObjectId guard that turns a would-be 500 into a 400.",
+    ],
+    problem: [
+      "A directory looks finished long before it is correct. The easy version fetches every person once, keeps them in React state, and filters the array on each keystroke. With the 120 records I seeded, that version is indistinguishable from the right one. It is fast, the search feels instant, and nothing looks broken.",
+      "It fails in two directions. The payload grows with the collection, so a page that loads instantly at 120 people takes seconds at 120,000. And filtering in the client does work on every keystroke, which becomes one HTTP request per character if you move it to the server without thinking. I wanted the version that stays correct as the data grows.",
+    ],
+    built: [
+      "A React front end built with Vite, and an Express API backed by MongoDB Atlas. Users are listed ten per page, searchable by name or email, with a detail view for a single person.",
+      "The part that matters is the contract between the two halves. The front end never receives a list it did not ask for. It sends a query, a page number and a limit, and gets back exactly that page plus the metadata it needs to draw the pagination controls.",
+    ],
+    architecture: {
+      nodes: [
+        { label: "React + Vite", sub: "debounced input, page state" },
+        { label: "GET /users", sub: "?search &page &limit" },
+        { label: "Express", sub: "routes → controllers" },
+        { label: "MongoDB", sub: "$or regex, skip/limit" },
+      ],
+      caption:
+        "One request per settled query. The response carries users, totalUsers, currentPage and totalPages, so the client renders pagination without a second call.",
+    },
+    decisions: [
+      {
+        title: "Filter and page in the query, not in JavaScript",
+        body: "GET /users takes search, page and limit. The controller builds one Mongo filter, an $or across name and email with a case-insensitive regex, and applies skip and limit to it. The important detail is that countDocuments runs against that same filter rather than the whole collection, so totalPages describes the filtered results. Counting all documents instead is the bug that makes a search for one person still render forty page buttons.",
+      },
+      {
+        title: "Debounce the input, and reset the page when the query changes",
+        body: "A 500ms useDebounce hook fires a request when typing settles instead of on each character. That exposed a second bug. If you are on page 4 and then type a search matching one page of results, you stay on page 4 and see an empty grid. A separate effect keyed on the debounced value pushes the page back to 1, so the two pieces of state cannot disagree.",
+      },
+      {
+        title: "Split the API into routes, controllers and models",
+        body: "Three endpoints do not need architecture, but they were a cheap place to practise it. Route wiring, request handling and the schema each live in one file, so adding a sort parameter later means touching the controller and nothing else. Putting all of it in server.js is faster to write, and it is the habit that makes a codebase unpleasant right when it starts to matter.",
+      },
+      {
+        title: "Validate the id before asking the database about it",
+        body: "Passing a malformed string to findById makes Mongoose throw a CastError, which surfaces as a 500, so the API reports a server error for what was really a bad request. Checking mongoose.Types.ObjectId.isValid first returns a 400 with a clear message, and leaves 500 for cases where the server really is at fault.",
+      },
+    ],
+    challenge: {
+      title: "Two pieces of state that quietly disagreed",
+      body: [
+        "The interaction between search and pagination is the part I got wrong first, and it never threw an error. Search worked. Pagination worked. Used together, the grid would sometimes render empty with nothing in the console, nothing in the network tab, and a perfectly valid API response containing zero results.",
+        "The cause was that page and search were separate pieces of state that were only meaningful together. Page 4 is a valid number and “anna” is a valid query, but page 4 of the results for “anna” does not exist, and nothing in the code owned that relationship. The fix is three lines. What I took from it is that when two pieces of state are only correct in combination, something has to keep them consistent, and an empty array is not the same thing as a failed request.",
+        "Seeding 120 users with Faker rather than typing in three is what made this findable at all. With three records every page is page one, so an off-by-one in the skip arithmetic has nowhere to show up.",
+      ],
+    },
+    tradeoffs: [
+      {
+        title: "Regex search is right here and will not scale forever",
+        body: "A case-insensitive regex needs no extra infrastructure and does substring matching, which is what a directory search should do. But a contains-style regex cannot make efficient use of a standard index, so the query cost grows with the collection. Past roughly a hundred thousand documents I would move to a MongoDB text index, or Atlas Search if ranking and typo tolerance mattered. Both are more capability than this project needed, and both cost setup and a schema commitment.",
+      },
+      {
+        title: "Offset pagination buys page numbers and gives up stability",
+        body: "skip and limit produce real page numbers, which is what the interface shows and what people expect from a directory. The costs are known. The database walks and discards the skipped documents, so deep pages get slower, and if records are inserted while someone is browsing, rows can repeat or be skipped across page boundaries. Cursor pagination fixes both and cannot express “page 7 of 40”. For a browsable directory I would make the same call again.",
+      },
+    ],
+    learned:
+      "Where a feature runs is a design decision, not an implementation detail. Client-side and server-side search look the same to the person using them and are completely different underneath, and on a small dataset the wrong one looks fine.",
   },
 ];
 

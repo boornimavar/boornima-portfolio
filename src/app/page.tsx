@@ -102,7 +102,7 @@ export default function Home() {
       <Section
         id="work"
         eyebrow="Selected work"
-        title="Three projects, in detail"
+        title="Four projects, in detail"
         intro="Each one is a case study rather than a screenshot: the problem it solves, the decisions I made, what I traded away, and where it would stop working. All three are deployed, and all the code is public."
       >
         <div className="flex flex-col gap-14">
