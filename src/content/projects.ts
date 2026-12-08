@@ -18,7 +18,8 @@ export type Project = {
   /** Honest warning where a free-tier host sleeps. Better than a recruiter
    *  clicking a link that appears broken. */
   liveNote?: string;
-  repo: string;
+  /** Left out when the repository is private: no Code link is shown. */
+  repo?: string;
   image: { src: string; alt: string; width: number; height: number };
   /** The skim layer: a recruiter reads only this. */
   tldr: string[];
@@ -35,6 +36,103 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "creative-lens",
+    name: "Creative Lens",
+    tagline:
+      "Searches Meta's Ad Library and puts the well-designed ads first, with the AI running inside the visitor's own browser.",
+    year: "2026",
+    role: "Sole developer: search add-on, in-browser AI, website",
+    timeline: "Oct to Dec 2026",
+    stack: ["JavaScript", "Chrome extension", "CLIP", "Tesseract.js"],
+    fullStack: [
+      "JavaScript",
+      "Chrome extension (Manifest V3)",
+      "Transformers.js",
+      "CLIP ViT-B/32",
+      "Tesseract.js",
+      "Web Workers",
+      "IndexedDB",
+      "Python",
+      "PyTorch",
+      "Pillow",
+    ],
+    live: "https://ad-snob.onrender.com/?demo=1",
+    liveNote:
+      "The link opens demo mode with made-up ads, because real searches need the team's helper add-on. The first search downloads the AI model (about 176 MB) once. The code is in a private repository.",
+    image: {
+      src: "/work/creative-lens.webp",
+      alt: "The Creative Lens search page: an industry list on the left, a search box, a live search panel counting pictures found, scored and design-led, and a grid of ad cards below.",
+      width: 1440,
+      height: 900,
+    },
+    tldr: [
+      "Built for a design team that browses Meta's Ad Library for ideas: it searches, scores every picture for design quality and shows the best first, instead of thousands of ads in Meta's own order.",
+      "Meta blocks searches from cloud servers, so there is no server. A Chrome add-on searches from the visitor's own browser and the AI (CLIP and OCR) runs in the page.",
+      "The browser AI is a port of a Python pipeline and was checked against it: on 50 real ads the design-led verdict matched on all 50.",
+    ],
+    problem: [
+      "Meta's Ad Library shows every ad that is running, in no useful order. A designer looking for good skincare ads scrolls past hundreds of plain product photos, text-heavy offers and repeats of the same picture in other sizes before finding one worth saving.",
+      "The team wanted the library sorted by design quality, with copies of the same design grouped and ads that are not really about the search (a hiring poster in “food”) moved out of the way. And it had to cost nothing: no paid hosting, no paid APIs.",
+    ],
+    built: [
+      "A static website and a small Chrome add-on. The visitor picks an industry or types a search. The add-on fetches the ads from Meta's public Ad Library pages, page by page, and hands them to the website, which scores each picture as it arrives and re-sorts the grid.",
+      "Each picture gets a design score from CLIP (an image model) plus text measurements from OCR. Copies of one design are grouped with perceptual hashes, off-topic ads are hidden, and ads that have run for 90+ days in 3+ separate ads are tagged as likely winners. Saved ads live in the visitor's own browser, with a copy of the picture, because Meta's image links expire.",
+    ],
+    architecture: {
+      nodes: [
+        { label: "Website", sub: "static page, no server" },
+        { label: "Chrome add-on", sub: "searches Meta, logged out" },
+        { label: "Web Workers", sub: "CLIP fp16 + Tesseract.js" },
+        { label: "IndexedDB", sub: "saved ads, model cache" },
+      ],
+      caption:
+        "Everything happens on the visitor's computer. The site is plain files on a free static host; the add-on does the fetching and the workers do the scoring.",
+    },
+    decisions: [
+      {
+        title: "No server, because Meta refuses servers",
+        body: "The first version searched from a server and got nothing back: Meta blocked the cloud host on the very first request, and a re-test months later still returned zero ads. Office Wi-Fi and phone hotspots worked fine. So the search had to happen on the user's own connection. First that meant a Windows app (1.4 GB unpacked, with PyTorch, CLIP and Tesseract bundled); later a Chrome add-on that searches from the browser, with its own cookies and no logged-in Facebook account.",
+      },
+      {
+        title: "Port the Python AI to the browser, and prove it matches",
+        body: "The scoring was written in Python with Pillow and PyTorch. Moving it to JavaScript meant matching small details: Pillow's bicubic resize, including Python's round-half-to-even, and the exact OCR image variants. I tried three ways to run CLIP: the 8-bit model drifted 5 points, WebGPU 0.8 points, and fp16 on WebAssembly was identical, so that is what ships. On 50 real ads the two versions agree on every design-led verdict, with an average score difference of 0.56 points (the rest comes from OCR word counts).",
+      },
+      {
+        title: "Group duplicates without trusting one weak signal",
+        body: "Brands run one design in many sizes and crops, so grouping copies matters. The Python version matched on image hashes and SIFT features, but SIFT alone chained 17 different skincare ads into one group, hiding them and wrongly marking the group a likely winner. The rule became: two ads whose text clearly differs are never merged on SIFT alone. The browser version drops SIFT entirely and gives identical groups on 3,890 test rows.",
+      },
+      {
+        title: "Spend nothing",
+        body: "The site is a free static host; the AI runs on the visitor's machine; the model is downloaded once and cached. Publishing to the Chrome Web Store costs a fee, so teammates install the add-on from a zip with a plain-words guide. Each choice gives up a little polish to keep the running cost at zero.",
+      },
+    ],
+    challenge: {
+      title: "Collecting more ads made the results worse",
+      body: [
+        "Meta's own site shows far more picture ads than the tool collected (around 290 for skincare against our 60 to 120), so I tried two fixes in one day.",
+        "Asking Meta for image ads only looked obvious, but Meta's image filter leaves out carousel and multi-version ads, which are exactly the big-brand, design-led ones. The share of design-led ads in beauty fell from 62% to 5%. Paging past empty pages brought more ads, but Meta then sent tiny pages of about 4 ads with empty ones in between: 351 requests in 21 minutes for 175 image ads, a real risk of getting the network rate-limited.",
+        "Both were reverted. The lesson was to measure each change with one real search before stacking the next one, and to treat “more data” as a hypothesis rather than an improvement.",
+      ],
+    },
+    tradeoffs: [
+      {
+        title: "An add-on installed by hand",
+        body: "Without the Web Store, each teammate loads the add-on unpacked and has to update it by hand. That is fine for a small team with a guide, and wrong for anyone outside it.",
+      },
+      {
+        title: "Built on pages that can change",
+        body: "Meta's official Ad Library API only covers political and social-issue ads outside the EU, so the tool reads the public Ad Library pages instead. If Meta changes those pages, searches break until the add-on is updated, and a rate-limited search simply returns zero ads, which the site explains instead of showing an empty grid.",
+      },
+      {
+        title: "Close to the Python scores, not identical",
+        body: "In-browser OCR reads slightly different words from native Tesseract, so a few design scores differ by up to 8.8 points. No verdict changed in testing, but scores near the cut-off can land on the other side.",
+      },
+    ],
+    learned:
+      "Where the code runs can be decided by someone else. Meta's blocking moved the whole product from a server to a desktop app to the browser, and what made each move safe was having a test that showed the new version gave the same answers as the old one.",
+  },
+
   {
     slug: "doc-assistant",
     name: "AI-Powered Documentation Assistant",

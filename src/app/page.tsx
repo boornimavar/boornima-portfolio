@@ -62,7 +62,7 @@ export default function Home() {
                 href="#work"
                 className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-88"
               >
-                See three case studies
+                See five case studies
                 <ArrowIcon />
               </Link>
               <a
@@ -102,8 +102,8 @@ export default function Home() {
       <Section
         id="work"
         eyebrow="Selected work"
-        title="Four projects, in detail"
-        intro="Each one is a case study rather than a screenshot: the problem it solves, the decisions I made, what I traded away, and where it would stop working. All three are deployed, and all the code is public."
+        title="Five projects, in detail"
+        intro="Each one is a case study rather than a screenshot: the problem it solves, the decisions I made, what I traded away, and where it would stop working. Four of the five are live to try, and four have public code."
       >
         <div className="flex flex-col gap-14">
           {projects.map((project, i) => (
@@ -307,7 +307,7 @@ export default function Home() {
           <div className="sm:col-span-7">
             <CopyEmail email={site.email} />
             <p className="mt-4 text-sm text-ink-3">
-              Happy to walk through any of the three case studies, or the code
+              Happy to walk through any of the case studies, or the code
               behind them, in a call.
             </p>
           </div>

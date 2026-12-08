@@ -91,15 +91,17 @@ export function ProjectCard({
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
-          <a
-            href={project.repo}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex items-center gap-1 text-ink-3 hover:text-accent"
-          >
-            Code <ExternalIcon />
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          {project.repo && (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-1 text-ink-3 hover:text-accent"
+            >
+              Code <ExternalIcon />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
         </div>
       </div>
     </article>
