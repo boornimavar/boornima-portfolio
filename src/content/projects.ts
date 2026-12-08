@@ -63,9 +63,9 @@ export const projects: Project[] = [
     repo: "https://github.com/boornimavar/ad-snob",
     image: {
       src: "/work/creative-lens.webp",
-      alt: "The Creative Lens search page: an industry list on the left, a search box, a live search panel counting pictures found, scored and design-led, and a grid of ad cards below.",
-      width: 1440,
-      height: 900,
+      alt: "Creative Lens in dark mode during a live beauty search: 337 pictures found, 171 scored by the AI, 43 design-led, with the best-designed ads in a grid below.",
+      width: 1900,
+      height: 865,
     },
     tldr: [
       "Built for a design team that browses Meta's Ad Library for ideas: it searches, scores every picture for design quality and shows the best first, instead of thousands of ads in Meta's own order.",
