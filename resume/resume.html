@@ -259,9 +259,8 @@
     <p class="body-text">
       Computer Science graduate (2025) and front-end focused developer with three
       software development internships across React and JavaScript, Python and
-      Flask, and Ruby on Rails. Have built and deployed three full-stack
-      applications, including a React and Express directory that resolves search
-      and pagination server-side rather than in the browser. Seeking a junior
+      Flask, and Ruby on Rails. Have built and deployed four web applications,
+      including an in-browser AI tool that ranks Meta ads by design quality. Seeking a junior
       Front-End or Full-Stack Developer role.
     </p>
 
@@ -344,13 +343,13 @@
       <p class="skill-row">
         <span class="skill-label">Languages</span
         ><span class="skill-values"
-          >JavaScript, Python, HTML5, CSS3, SQL, Ruby</span
+          >JavaScript, TypeScript, Python, HTML5, CSS3, SQL, Ruby</span
         >
       </p>
       <p class="skill-row">
         <span class="skill-label">Front End</span
         ><span class="skill-values"
-          >React, React Hooks, Vite, Tailwind CSS, Bootstrap, Responsive Design,
+          >React, React Hooks, Next.js, Vite, Tailwind CSS, Bootstrap, Responsive Design,
           Figma to code</span
         >
       </p>
@@ -372,8 +371,10 @@
         >
       </p>
       <p class="skill-row">
-        <span class="skill-label">Learning</span
-        ><span class="skill-values">TypeScript, Next.js, web accessibility</span>
+        <span class="skill-label">AI / ML</span
+        ><span class="skill-values"
+          >CLIP, Transformers.js, Tesseract OCR, PyTorch, Chrome Extensions</span
+        >
       </p>
       <p class="skill-row">
         <span class="skill-label">Certifications</span
@@ -385,6 +386,30 @@
     </div>
 
     <h2>Projects</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="org">Creative Lens</span>
+        <span class="dates"
+          ><a href="https://ad-snob.onrender.com/?demo=1">Live demo</a
+          ><span class="sep">|</span
+          ><a href="https://github.com/boornimavar/ad-snob">Source</a></span
+        >
+      </div>
+      <p class="stack">JavaScript, Chrome Extension, Transformers.js, Tesseract.js, Python</p>
+      <ul>
+        <li>
+          Built a Chrome extension and site that search Meta's Ad Library from
+          the user's own browser and rank every ad by design quality with CLIP
+          and OCR, at zero hosting cost.
+        </li>
+        <li>
+          Ported a Python and PyTorch scoring pipeline to JavaScript in Web
+          Workers and validated it against the original: the same verdict on
+          50 of 50 real ads.
+        </li>
+      </ul>
+    </div>
 
     <div class="entry">
       <div class="entry-head">
@@ -437,28 +462,6 @@
         <li>
           Added session authentication with hashed passwords and ownership
           checks returning 403 on every mutating endpoint.
-        </li>
-      </ul>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="org">Workout Tracker</span>
-        <span class="dates"
-          ><a href="https://workout-tracker-frontend.netlify.app/">Live demo</a
-          ><span class="sep">|</span
-          ><a href="https://github.com/boornimavar/workout-tracker">Source</a></span
-        >
-      </div>
-      <p class="stack">Python, Flask, Google Sheets API, JavaScript</p>
-      <ul>
-        <li>
-          Built a Flask REST API using a Google Sheet as its datastore via a
-          service account, keeping credentials server-side.
-        </li>
-        <li>
-          Auto-created the worksheet and header row when missing, so a new
-          spreadsheet works on first run.
         </li>
       </ul>
     </div>
