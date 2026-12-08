@@ -59,7 +59,8 @@ export const projects: Project[] = [
     ],
     live: "https://ad-snob.onrender.com/?demo=1",
     liveNote:
-      "The link opens demo mode with made-up ads, because real searches need the team's helper add-on. The first search downloads the AI model (about 176 MB) once. The code is in a private repository.",
+      "The link opens demo mode with made-up ads, because real searches need the team's helper add-on. The first search downloads the AI model (about 176 MB) once.",
+    repo: "https://github.com/boornimavar/ad-snob",
     image: {
       src: "/work/creative-lens.webp",
       alt: "The Creative Lens search page: an industry list on the left, a search box, a live search panel counting pictures found, scored and design-led, and a grid of ad cards below.",

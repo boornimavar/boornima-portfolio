@@ -103,7 +103,7 @@ export default function Home() {
         id="work"
         eyebrow="Selected work"
         title="Five projects, in detail"
-        intro="Each one is a case study rather than a screenshot: the problem it solves, the decisions I made, what I traded away, and where it would stop working. Four of the five are live to try, and four have public code."
+        intro="Each one is a case study rather than a screenshot: the problem it solves, the decisions I made, what I traded away, and where it would stop working. Four of the five are live to try, and all the code is public."
       >
         <div className="flex flex-col gap-14">
           {projects.map((project, i) => (
