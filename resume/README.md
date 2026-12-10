@@ -1,7 +1,7 @@
 # Résumé
 
 `resume.html` is the source. The PDF the site links to is
-`../public/Boornima_SP_Frontend_Developer.pdf`.
+`../public/Boornima_SP_Software_Engineer.pdf`.
 
 ## Editing
 
@@ -47,5 +47,5 @@ Do not stuff keywords; a parser scores you, but a person decides.
 
 - The header links to `boornima.onslate.in`. If the site ever moves, update it
   here and regenerate.
-- Keep the filename `Boornima_SP_Frontend_Developer.pdf`. Recruiters see the
+- Keep the filename `Boornima_SP_Software_Engineer.pdf`. Recruiters see the
   filename, and `resume_final_v3.pdf` is a small self-inflicted wound.

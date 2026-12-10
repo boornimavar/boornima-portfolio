@@ -42,7 +42,7 @@ export const projects: Project[] = [
     tagline:
       "Searches Meta's Ad Library and puts the well-designed ads first, with the AI running inside the visitor's own browser.",
     year: "2026",
-    role: "Sole developer: search add-on, in-browser AI, website",
+    role: "Sole developer at BigBoost AI: search add-on, in-browser AI, website",
     timeline: "Oct to Dec 2026",
     stack: ["JavaScript", "Chrome extension", "CLIP", "Tesseract.js"],
     fullStack: [

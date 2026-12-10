@@ -8,16 +8,15 @@ export const site = {
   name: "Boornima S P",
   /** Used in <title> and the resume header. Recruiters and ATS search for
    *  literal job titles, so the plain words appear here verbatim. */
-  jobTitle: "Front-End Developer / Full-Stack Developer",
-  /** The positioning line. Front-end first, because that is where the
-   *  strongest evidence is, while staying honest about the back-end work. */
-  headline: "Front-end focused. Three full-stack apps shipped.",
+  jobTitle: "Software Engineer / Full-Stack Developer",
+  /** The positioning line: what I do now, matching the resume headline. */
+  headline: "Software engineer. Web apps, automation and integrations.",
   subhead:
-    "React and JavaScript on the front end; Flask, Express, and Rails behind it.",
+    "Python, JavaScript and React, with Flask, Express and Rails behind them.",
   intro:
-    "All three are deployed, and each one is written up below as a case study. One of them is a React and Express directory that resolves search and pagination on the server rather than in the browser. Before that I spent four months in a Ruby on Rails codebase at DaySpring Technologies, and a summer building responsive interfaces from Figma handoffs. I am looking for my first full-time front-end or full-stack role.",
-  availability: "Available for full-time roles",
-  location: "India",
+    "I am a Software Engineer at BigBoost AI, a performance marketing and AI agency in Chennai. There I built Creative Lens, an ad research tool that ranks Meta ads by design quality with the AI running in the browser, connected a client's Shopify store to WhatsApp, and automate work for the marketing and social media teams. Before that: Ruby on Rails at DaySpring Technologies, Python automation at Matt Engineering, front-end work from Figma at Feathers, and freelance web and chatbot work for ClusterCircle. Each project below is written up as a case study.",
+  availability: "Open to new roles",
+  location: "Chennai, India",
   url: "https://boornima.onslate.in",
   email: "boornimavarna@gmail.com",
   /** Phone deliberately stays off the public site to avoid scraping.
@@ -27,24 +26,22 @@ export const site = {
   githubHandle: "github.com/boornimavar",
   linkedin: "https://www.linkedin.com/in/boornimasp/",
   linkedinHandle: "linkedin.com/in/boornimasp",
-  resumePath: "/Boornima_SP_Frontend_Developer.pdf",
-  /** Set this to the public repo for this site and the footer will link to it.
-   *  Left empty deliberately: the only repo at github.com/boornimavar/portfolio
-   *  is the old single-file HTML site, and linking to that from a line that says
-   *  "built with Next.js and TypeScript" would read as careless. */
-  sourceRepo: "",
+  resumePath: "/Boornima_SP_Software_Engineer.pdf",
+  /** The public repo for this site; the footer links to it. */
+  sourceRepo: "https://github.com/boornimavar/boornima-portfolio",
   metaDescription:
-    "Boornima S P, front-end and full-stack developer. React, JavaScript, Flask, Express and Rails. Computer Science graduate with three development internships, looking for a first full-time role. Case studies on three shipped applications.",
+    "Boornima S P, Software Engineer at BigBoost AI. Web apps, automation and integrations with Python, JavaScript, React, Flask, Express and Rails. Case studies on five projects, including Creative Lens, an in-browser AI tool that ranks Meta ads by design quality.",
 };
 
 /** The 15-second version, sitting beside the hero copy. A recruiter scanning
  *  for degree, graduation year and role fit should not have to scroll for it. */
 export const quickFacts: { label: string; value: string }[] = [
-  { label: "Looking for", value: "Junior front-end or full-stack, full-time" },
+  { label: "Now", value: "Software Engineer, BigBoost AI" },
+  { label: "Looking for", value: "Software Engineer or full-stack roles" },
   { label: "Degree", value: "B.E. Computer Science, 2025" },
-  { label: "Experience", value: "3 internships: Rails, Python, front-end" },
-  { label: "Strongest in", value: "React, JavaScript, Flask" },
-  { label: "Based in", value: "Tamil Nadu, India" },
+  { label: "Experience", value: "1 full-time role, 3 internships, freelance" },
+  { label: "Strongest in", value: "Python, JavaScript, React, automation" },
+  { label: "Based in", value: "Chennai, India" },
 ];
 
 /** Three principles, one line of evidence each, each linked to the case study
@@ -83,6 +80,19 @@ export type Role = {
 };
 
 export const experience: Role[] = [
+  {
+    company: "BigBoost AI Private Limited",
+    title: "Software Engineer",
+    location: "Chennai, India",
+    start: "Aug 2026",
+    end: "Present",
+    bullets: [
+      "Built Creative Lens, a web app and Chrome extension that collects Meta Ad Library creatives and ranks them by design quality, grouping similar designs with CLIP embeddings, OCR and perceptual hashing across 10,000+ images.",
+      "Automated workflows for the marketing and social media teams in Python, integrating Zoho Projects with Slack through webhooks for task updates and notifications.",
+      "Integrated WhatsApp with a client's Shopify store using DelightChat, configuring automated messages for abandoned carts, order confirmations, payments and shipping updates.",
+    ],
+    stack: ["Python", "JavaScript", "Chrome Extensions", "CLIP", "Tesseract OCR", "Webhooks", "Shopify"],
+  },
   {
     company: "DaySpring Technologies",
     title: "Software Developer Intern",
@@ -125,6 +135,18 @@ export const experience: Role[] = [
     ],
     stack: ["HTML", "CSS", "Bootstrap", "JavaScript", "Figma"],
   },
+  {
+    company: "ClusterCircle",
+    title: "Freelance Web Developer & Digital Marketing Specialist",
+    location: "Coimbatore, India",
+    start: "Sep 2024",
+    end: "Dec 2025",
+    bullets: [
+      "Built website features and automated chatbot workflows that answer customer enquiries instantly and keep leads engaged.",
+      "Ran organic social media on Instagram, LinkedIn and Medium, contributing to a 40% increase in inbound leads.",
+    ],
+    stack: ["Chatbots", "Websites", "Instagram", "LinkedIn", "Medium"],
+  },
 ];
 
 export const education = [
@@ -154,14 +176,16 @@ export const skills: { label: string; note: string; items: string[] }[] = [
     label: "Reach for daily",
     note: "Comfortable building features unaided",
     items: [
+      "Python",
       "JavaScript",
       "React",
       "HTML",
       "CSS",
-      "Python",
       "Flask",
       "Git",
       "REST APIs",
+      "Web scraping",
+      "Automation",
     ],
   },
   {
@@ -181,6 +205,11 @@ export const skills: { label: string; note: string; items: string[] }[] = [
       "Tailwind CSS",
       "Vercel",
       "Render",
+      "Chrome extensions",
+      "Webhooks",
+      "Shopify",
+      "CLIP",
+      "Tesseract OCR",
     ],
   },
   {

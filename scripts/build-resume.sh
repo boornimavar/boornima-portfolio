@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Prints resume/resume.html to public/Boornima_SP_Frontend_Developer.pdf using
+# Prints resume/resume.html to public/Boornima_SP_Software_Engineer.pdf using
 # whichever Chrome is installed. If none is found, use the browser instead:
 # open resume/resume.html, then File > Print > Save as PDF (headers/footers off).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-OUT="public/Boornima_SP_Frontend_Developer.pdf"
+OUT="public/Boornima_SP_Software_Engineer.pdf"
 SRC="resume/resume.html"
 
 CANDIDATES=(

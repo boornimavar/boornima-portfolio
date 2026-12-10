@@ -253,10 +253,10 @@ export default async function CaseStudy({
 
       <div className="mt-14 rounded-lg border border-rule bg-surface p-7">
         <p className="display text-2xl">
-          Hiring for a junior front-end or full-stack role?
+          Hiring a software engineer or full-stack developer?
         </p>
         <p className="mt-2 text-ink-2">
-          I am looking for my first full-time position.
+          I reply to everything, and I am happy to walk through this project.
         </p>
         <div className="mt-5 flex flex-wrap gap-x-4 gap-y-3">
           <a

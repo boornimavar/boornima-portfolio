@@ -26,13 +26,16 @@ export const metadata: Metadata = {
   /* The literal job titles appear in the title tag because recruiters and
      applicant tracking systems search for role names, not for taglines. */
   title: {
-    default: `${site.name} | Front-End Developer / Full-Stack Developer`,
+    default: `${site.name} | Software Engineer / Full-Stack Developer`,
     template: `%s | ${site.name}`,
   },
   description: site.metaDescription,
   keywords: [
-    "Front-End Developer",
+    "Software Engineer",
     "Full-Stack Developer",
+    "Python Developer",
+    "Automation",
+    "Web Scraping",
     "React Developer",
     "JavaScript",
     "Flask",
@@ -48,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} | Front-End Developer / Full-Stack Developer`,
+    title: `${site.name} | Software Engineer / Full-Stack Developer`,
     description: site.metaDescription,
     url: site.url,
     locale: "en_IN",
@@ -57,13 +60,13 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: `${site.name}, front-end focused developer, three full-stack apps shipped`,
+        alt: `${site.name}, software engineer building web apps, automation and integrations`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | Front-End Developer / Full-Stack Developer`,
+    title: `${site.name} | Software Engineer / Full-Stack Developer`,
     description: site.metaDescription,
     images: ["/og.png"],
   },

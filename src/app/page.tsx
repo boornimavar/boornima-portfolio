@@ -170,8 +170,8 @@ export default function Home() {
       <Section
         id="experience"
         eyebrow="Experience"
-        title="Internships"
-        intro="Three internships across the stack: a Rails codebase, Python automation, and front-end work from Figma handoffs. I have not held a full-time role yet, so this is what I did in the ones I have had."
+        title="Where I have worked"
+        intro="A full-time role building tools for a marketing agency, three internships across the stack (Rails, Python automation, front-end from Figma), and freelance web and chatbot work for a client."
         className="border-t border-rule"
       >
         <div className="flex flex-col gap-12">
@@ -299,8 +299,8 @@ export default function Home() {
       <Section
         id="contact"
         eyebrow="Contact"
-        title="Hiring for a junior front-end or full-stack role?"
-        intro="I am looking for my first full-time position and I reply to everything. The fastest way to reach me is email, or take the résumé and the code with you."
+        title="Hiring a software engineer or full-stack developer?"
+        intro="I reply to everything. The fastest way to reach me is email, or take the résumé and the code with you."
         className="border-t border-rule"
       >
         <div className="grid gap-10 sm:grid-cols-12">
