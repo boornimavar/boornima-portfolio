@@ -88,7 +88,7 @@ export const experience: Role[] = [
     title: "Software Developer Intern",
     location: "Bengaluru, India",
     start: "Jan 2026",
-    end: "Apr 2026",
+    end: "Jul 2026",
     bullets: [
       "Worked in a Ruby on Rails codebase across the full MVC path, writing ActiveRecord models, migrations, controllers and views for internal web application features.",
       "Wrote CRUD functionality against PostgreSQL and MySQL, including the migrations needed to change schemas without dropping existing rows.",
@@ -102,7 +102,7 @@ export const experience: Role[] = [
     company: "Matt Engineering Solutions",
     title: "Python Developer Intern",
     location: "Vadasery, India",
-    start: "Mar 2025",
+    start: "Feb 2025",
     end: "May 2025",
     bullets: [
       "Wrote Python scripts that automated repetitive data tasks, pulling from REST APIs and local files and reshaping the output for downstream use.",
@@ -117,7 +117,7 @@ export const experience: Role[] = [
     title: "Front-End Developer Intern",
     location: "Nagercoil, India",
     start: "May 2024",
-    end: "Jun 2024",
+    end: "Aug 2024",
     bullets: [
       "Built responsive pages from Figma designs with HTML, CSS, Bootstrap and JavaScript, matching the spacing and type scale in the handoff rather than approximating it.",
       "Tracked down cross-browser layout inconsistencies and tightened behaviour at small viewport sizes.",
