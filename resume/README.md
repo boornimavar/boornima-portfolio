@@ -45,7 +45,7 @@ Do not stuff keywords; a parser scores you, but a person decides.
 
 ## Before you send it anywhere
 
-- The header links to `boornima.onslate.in`. If the site ever moves, update it
+- The header's "Portfolio" link goes to `boornima-portfolio.vercel.app`. If the site ever moves, update it
   here and regenerate.
 - Keep the filename `Boornima_SP_Software_Engineer.pdf`. Recruiters see the
   filename, and `resume_final_v3.pdf` is a small self-inflicted wound.

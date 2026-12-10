@@ -1,4 +1,4 @@
-# Portfolio: boornima.onslate.in
+# Portfolio: boornima-portfolio.vercel.app
 
 Personal site and case studies for Boornima S P, front-end / full-stack
 developer.

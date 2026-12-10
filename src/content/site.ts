@@ -17,7 +17,7 @@ export const site = {
     "I am a Software Engineer at BigBoost AI, a performance marketing and AI agency in Chennai. There I built Creative Lens, an ad research tool that ranks Meta ads by design quality with the AI running in the browser, connected a client's Shopify store to WhatsApp, and automate work for the marketing and social media teams. Before that: Ruby on Rails at DaySpring Technologies, Python automation at Matt Engineering, front-end work from Figma at Feathers, and freelance web and chatbot work for ClusterCircle. Each project below is written up as a case study.",
   availability: "Open to new roles",
   location: "Chennai, India",
-  url: "https://boornima.onslate.in",
+  url: "https://boornima-portfolio.vercel.app",
   email: "boornimavarna@gmail.com",
   /** Phone deliberately stays off the public site to avoid scraping.
    *  It is on the resume, where the audience is already qualified. */

@@ -138,7 +138,7 @@ human looks at you*. It does not put humans in front of you. What does:
 
 ## 7. What I still need from you to strengthen the site
 
-The site is live at https://boornima.onslate.in and the résumé now links to it.
+The site is live at https://boornima-portfolio.vercel.app and the résumé now links to it.
 
 - **Relocation.** Not on the site at all right now. "Open to relocation" widens
   the funnel considerably for junior roles concentrated in Bengaluru, Chennai and
